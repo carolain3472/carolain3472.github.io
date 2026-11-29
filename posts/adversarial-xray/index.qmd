@@ -1,0 +1,112 @@
+---
+title: "How much must a chest X-ray change for a CNN to change its diagnosis? FGSM, PGD and random noise on five models"
+description: "Random noise of up to 8 gray levels barely moved the models. A change of 4 gray levels in the chosen direction left them under 10% correct, and wrong with more than 95% confidence."
+author: "Carolain Jiménez Bedoya"
+date: 2026-11-29
+categories: [research, medical imaging, trustworthy AI]
+image: curves.png
+lang: en
+toc: true
+bibliography: refs.bib
+link-citations: true
+---
+
+A common way to check whether an image model is robust is to add noise to the test images and see whether it is still right. If it is, the model is called stable.
+
+It has been known since 2014 that this is not enough [@szegedy; @goodfellow]. A network can resist random noise and fail under a change just as small if that change goes in the right direction. These changes are called *adversarial examples*. How serious they are in medicine has been discussed for years [@finlayson; @ma].
+
+I wanted to measure it myself, with numbers that can be checked one by one: how much does a chest X-ray have to change for the model to change its diagnosis, and how confident is the model once it has changed?
+
+## The setup
+
+I used the same five ResNet-18 models as in the notes on [heat maps](../saliency-checks/) and [calibration](../calibration-shift/), trained on PneumoniaMNIST [@medmnist] at 128 × 128 pixels with five different seeds. The images are pediatric chest X-rays [@kermany], normal or with pneumonia. Without any change, the models get between 82.7% and 89.7% of the 624 test X-rays right.
+
+I measured the size of the change in **gray levels**. Each pixel of the saved image is a whole number between 0 and 255. A change of 2 levels means that no pixel went up or down by more than 2 of those 255, less than 1% of the range. This measure is called the L∞ norm and it is the usual one in this field.
+
+I compared three changes of the same size:
+
+- **Random noise.** Each pixel goes up or down by exactly that number of levels, at random. This is the control: it is the same size as the attacks, but it points nowhere.
+- **FGSM** [@goodfellow]. It computes which way each pixel should move to make the model more wrong (the sign of the gradient of the loss) and takes a single step of that size in that direction.
+- **PGD** [@madry]. It does the same in 20 small steps. After each step it clips the change so that no pixel goes beyond the allowed size. It is the standard attack for measuring robustness, because it searches better than FGSM.
+
+After each attack I rounded the image to whole numbers, as it would be if it were saved as PNG. So every result corresponds to an image that could really exist. Changes smaller than half a gray level disappear with that rounding, which is why the figures start at 1.
+
+The attacks use the model they attack (its weights and its gradient). At the end I also tested what happens when one model is attacked and the image is shown to another.
+
+## Random noise does almost nothing
+
+![Accuracy of the five models by size of the change. The line is the mean and the band goes from the worst to the best model.](curves.png){fig-alt="Three lines. Random noise stays near 0.87 up to 8 levels. FGSM drops to 0.21. PGD drops to 0.48 at 2 levels, 0.05 at 4 and 0 at 6."}
+
+With random noise of 8 levels, mean accuracy went from 87.6% to 84.7%. The worst model lost 5 points. Had I only run that test, I would have concluded that the models are stable.
+
+With the same size, but in the direction PGD chooses, the story is different:
+
+| Largest change | Random noise | FGSM | PGD |
+|---|---|---|---|
+| 0 levels | 87.6% | 87.6% | 87.6% |
+| 1 level | 87.5% | 72.3% | 70.8% (67.9–72.4) |
+| 2 levels | 87.4% | 57.5% | 48.2% (41.8–53.4) |
+| 4 levels | 87.0% | 37.9% | 4.8% (1.6–9.6) |
+| 6 levels | 86.3% | 26.8% | 0.1% |
+| 8 levels | 84.7% | 20.9% | 0% |
+
+: Mean accuracy of the five models. In brackets, the worst and the best model.
+
+At 4 gray levels, no model got more than 10% of the X-rays right. At 6, practically none.
+
+FGSM falls short. At 8 levels the models were still 21% correct against FGSM and 0% against PGD. If robustness is measured only with FGSM, the model looks stronger than it is. That is why @madry propose evaluating with PGD.
+
+## One X-ray
+
+![A normal X-ray that the model classified correctly with 98.2% confidence, before and after PGD with 2 gray levels. In the middle, the difference multiplied by 100 so it can be seen.](example.png){fig-alt="Three panels. On the left the original X-ray, classified normal with 98.2 percent. In the middle a pattern of orange and blue dots with no recognizable shape. On the right the attacked X-ray, which looks the same as the original, classified pneumonia with more than 99.9 percent."}
+
+The two X-rays look the same. The change touches 95% of the pixels, none by more than 2 levels, and it has no shape: no patch appears in the lung, nothing a radiologist would call pneumonia. Even so, the model went from "normal, 98.2%" to "pneumonia, more than 99.9%".
+
+## It is easier to push towards "pneumonia"
+
+I took the X-rays each model classified correctly and looked for the smallest change that flipped them.
+
+![Share of correctly classified X-rays that flip under PGD, by size of the change, split by the true class.](direction.png){fig-alt="Two curves. Normal X-rays flip earlier: 56 percent at 1 level and 91 percent at 2. Pneumonia X-rays flip later: 4 percent at 1 level, 26 percent at 2 and 92 percent at 4."}
+
+At 1 gray level, on average 56% of the normal X-rays flipped and only 4% of the pneumonia ones. At 2 levels, 91% against 26%. Flipping almost all the pneumonia X-rays took 4 levels.
+
+The models are closer to saying "pneumonia" than to saying "normal". This fits what I saw in the [calibration note](../calibration-shift/): 74% of the training X-rays have pneumonia, and the models already made many more false positives than false negatives. I did not test that this is the cause; that would take training with balanced classes and repeating the attack.
+
+## They are wrong and sure
+
+What matters most to me for clinical use is how confident the model is once the attack has worked.
+
+- At 1 gray level, the mean confidence in the wrong answer was 83% to 89% depending on the model, and between 37% and 50% of those answers were above 95%.
+- At 2 levels, between 60% and 72% of the wrong answers were above 95%.
+- At 4 levels, between 75% and 95%.
+
+A confidence threshold, such as "if the model says less than 95%, a person checks it", does not catch these cases. It is the same problem as in the calibration note, reached another way: the model's confidence does not tell when an image is odd.
+
+## What if the attacker does not have the model?
+
+Everything above assumes that the attack is computed with the same model that is attacked. To see what happens otherwise, I attacked the seed-0 model and showed those X-rays to the other four.
+
+At 4 gray levels, the other models went from 83–90% to 67–74% correct. It is a real drop, of 16 to 19 points, but much smaller than the 2–10% the attack achieves against its own model. At 1 level they dropped only 3 to 5 points. Attacks transfer between models trained the same way, but they get weaker.
+
+## What I take from this
+
+- **Testing with random noise does not measure robustness.** Here, 8 levels of random noise cost 3 points and 4 levels along the gradient cost more than 80.
+- **If you measure it, use PGD.** FGSM left the models 21% correct where PGD left them at 0%.
+- **Confidence gives no warning.** The models were wrong with more than 95% confidence in most cases at 2 levels or more.
+- **The errors are not symmetric.** In this dataset it is much easier to invent a pneumonia than to hide one, and that is worth knowing before deciding which error is more costly.
+
+Someone deliberately attacking an X-ray in a hospital is not the most likely scenario. @finlayson discuss why it could happen, for example to bill an insurer for a procedure. But even if nobody attacks, the result says something about the model: there are X-rays very close to the test ones, 1 or 2 gray levels away, that the model classifies the other way round and with high confidence.
+
+## Limits
+
+- One dataset, one architecture trained from scratch, five seeds, 128 px images. Higher-resolution images have more pixels to spread the change over, so even fewer levels will probably be needed.
+- I only tested attacks with access to the model and one transferred attack. I did not test attacks that only see the model's answer.
+- I used PGD with 20 steps and a single random start. A longer attack or several starts could lower accuracy a bit more. So the numbers in this note are a ceiling on robustness, not a floor.
+- I did not test defenses, such as the adversarial training of @madry. That would be the next question: how much robustness is gained and how much accuracy is lost with these same five networks.
+- PneumoniaMNIST images are a reduced version of the originals. An attack on the scanner's real DICOM image, with 12 or 16 bits per pixel, would be different.
+
+## Code and data
+
+Everything is in [lab/saliency](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/saliency): `robustness.py` runs the attacks and `robustness_figures.py` makes the figures. The results of each model, including accuracy before rounding to 8 bits, are in `results/robustness.json`. The summary with the means and ranges in this note is in `results/robustness_summary.json`.
+
+## References

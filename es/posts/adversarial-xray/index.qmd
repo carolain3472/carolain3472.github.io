@@ -1,0 +1,113 @@
+---
+title: "¿Cuánto hay que alterar una radiografía para que una CNN cambie el diagnóstico? FGSM, PGD y ruido al azar en cinco modelos"
+description: "Con ruido al azar de hasta 8 niveles de gris los modelos casi no cambiaron. Con un cambio de 4 niveles en la dirección elegida acertaron menos del 10 %, y se equivocaron con más de 95 % de seguridad."
+author: "Carolain Jiménez Bedoya"
+date: 2026-11-29
+categories: [investigación, imágenes médicas, IA confiable]
+image: curves.png
+lang: es
+toc: true
+toc-title: "En esta nota"
+bibliography: refs.bib
+link-citations: true
+---
+
+Una forma común de revisar si un modelo de imágenes es robusto es agregarle ruido a las imágenes de prueba y ver si sigue acertando. Si acierta, se concluye que el modelo es estable.
+
+Desde 2014 se sabe que eso no basta [@szegedy; @goodfellow]. Una red puede resistir el ruido al azar y caer con un cambio igual de pequeño si ese cambio va en la dirección correcta. A esos cambios se les llama *ejemplos adversarios*. En medicina se ha discutido qué tan grave es [@finlayson; @ma].
+
+Quería medirlo yo misma, con números que se puedan revisar uno por uno: ¿cuánto hay que cambiar una radiografía para que el modelo cambie el diagnóstico, y qué tan seguro dice estar el modelo cuando ya cambió?
+
+## El montaje
+
+Usé las mismas cinco ResNet-18 de las notas sobre [mapas de calor](../saliency-checks/) y [calibración](../calibration-shift/), entrenadas con PneumoniaMNIST [@medmnist] a 128 × 128 píxeles con cinco semillas distintas. Son radiografías pediátricas [@kermany], normales o con neumonía. Sin ningún cambio, los modelos aciertan entre el 82,7 % y el 89,7 % de las 624 radiografías de prueba.
+
+El tamaño del cambio lo medí en **niveles de gris**. Cada píxel de la imagen guardada es un número entero entre 0 y 255. Un cambio de 2 niveles quiere decir que ningún píxel subió o bajó más de 2 de esos 255, menos del 1 % del rango. Esa medida se llama norma L∞ y es la usual en este tema.
+
+Comparé tres cambios del mismo tamaño:
+
+- **Ruido al azar.** Cada píxel sube o baja exactamente ese número de niveles, al azar. Es el control: tiene el mismo tamaño que los ataques, pero no apunta a ningún lado.
+- **FGSM** [@goodfellow]. Calcula hacia dónde debería moverse cada píxel para que el modelo se equivoque más (el signo del gradiente de la pérdida) y da un solo paso de ese tamaño en esa dirección.
+- **PGD** [@madry]. Hace lo mismo en 20 pasos pequeños. Después de cada paso, recorta el cambio para que ningún píxel se salga del tamaño permitido. Es el ataque estándar para medir robustez, porque busca mejor que FGSM.
+
+Después de cada ataque redondeé la imagen a números enteros, como quedaría si se guardara en PNG. Así cada resultado corresponde a una imagen que de verdad podría existir. Cambios menores a medio nivel de gris desaparecen con ese redondeo, por eso las figuras empiezan en 1.
+
+Los ataques usan el modelo que atacan (sus pesos y su gradiente). Al final probé también qué pasa si se ataca un modelo y la imagen se le muestra a otro.
+
+## El ruido al azar no hace casi nada
+
+![Exactitud de los cinco modelos según el tamaño del cambio. La línea es el promedio y la banda va del peor al mejor modelo.](curves.png){fig-alt="Tres líneas. El ruido al azar se queda cerca de 0,87 hasta 8 niveles. FGSM baja hasta 0,21. PGD baja a 0,48 con 2 niveles, 0,05 con 4 y 0 con 6."}
+
+Con ruido al azar de 8 niveles, la exactitud promedio bajó de 87,6 % a 84,7 %. El peor modelo perdió 5 puntos. Si solo hubiera hecho esa prueba, habría concluido que los modelos son estables.
+
+Con el mismo tamaño, pero en la dirección que elige PGD, la historia es otra:
+
+| Cambio máximo | Ruido al azar | FGSM | PGD |
+|---|---|---|---|
+| 0 niveles | 87,6 % | 87,6 % | 87,6 % |
+| 1 nivel | 87,5 % | 72,3 % | 70,8 % (67,9–72,4) |
+| 2 niveles | 87,4 % | 57,5 % | 48,2 % (41,8–53,4) |
+| 4 niveles | 87,0 % | 37,9 % | 4,8 % (1,6–9,6) |
+| 6 niveles | 86,3 % | 26,8 % | 0,1 % |
+| 8 niveles | 84,7 % | 20,9 % | 0 % |
+
+: Exactitud promedio de los cinco modelos. Entre paréntesis, el peor y el mejor modelo.
+
+Con 4 niveles de gris, ningún modelo acertó más del 10 % de las radiografías. Con 6, prácticamente ninguna.
+
+FGSM se queda corto. Con 8 niveles los modelos todavía acertaban el 21 % contra FGSM y el 0 % contra PGD. Si se mide la robustez solo con FGSM, el modelo parece más fuerte de lo que es. Por eso @madry proponen evaluar con PGD.
+
+## Una radiografía
+
+![Una radiografía normal que el modelo clasificaba bien con 98,2 % de seguridad, antes y después de PGD con 2 niveles de gris. En el centro, la diferencia multiplicada por 100 para que se vea.](example.png){fig-alt="Tres paneles. A la izquierda la radiografía original, clasificada normal con 98,2 por ciento. En el centro un patrón de puntos naranja y azul sin forma reconocible. A la derecha la radiografía atacada, que se ve igual a la original, clasificada neumonía con más de 99,9 por ciento."}
+
+Las dos radiografías se ven iguales. El cambio toca el 95 % de los píxeles, ninguno en más de 2 niveles, y no tiene forma de nada: no aparece una mancha en el pulmón ni nada que un radiólogo llamaría neumonía. Aun así el modelo pasó de "normal, 98,2 %" a "neumonía, más de 99,9 %".
+
+## Es más fácil empujar hacia "neumonía"
+
+Separé las radiografías que cada modelo clasificaba bien y busqué el cambio más pequeño que las volteaba.
+
+![Proporción de radiografías bien clasificadas que se voltean con PGD, según el tamaño del cambio, separadas por la clase real.](direction.png){fig-alt="Dos curvas. Las radiografías normales se voltean antes: 56 por ciento con 1 nivel y 91 por ciento con 2. Las de neumonía se voltean después: 4 por ciento con 1 nivel, 26 por ciento con 2 y 92 por ciento con 4."}
+
+Con 1 nivel de gris se voltearon en promedio el 56 % de las radiografías normales y solo el 4 % de las de neumonía. Con 2 niveles, 91 % contra 26 %. Para voltear casi todas las de neumonía hicieron falta 4 niveles.
+
+Los modelos están más cerca de decir "neumonía" que de decir "normal". Encaja con lo que vi en la [nota de calibración](../calibration-shift/): el 74 % de las radiografías de entrenamiento tiene neumonía y los modelos ya cometían muchos más falsos positivos que falsos negativos. No probé que esa sea la causa; para eso habría que entrenar con clases balanceadas y repetir el ataque.
+
+## Se equivocan seguros
+
+Lo que más me importa para un uso clínico es la seguridad del modelo cuando el ataque funcionó.
+
+- Con 1 nivel de gris, la seguridad promedio en la respuesta equivocada fue de 83 % a 89 % según el modelo, y entre el 37 % y el 50 % de esas respuestas tenían más de 95 %.
+- Con 2 niveles, entre el 60 % y el 72 % de las respuestas equivocadas tenían más de 95 %.
+- Con 4 niveles, entre el 75 % y el 95 %.
+
+Un umbral de seguridad, del tipo "si el modelo dice menos de 95 %, que lo revise una persona", no detecta estos casos. Es el mismo problema de la nota de calibración por otro camino: la seguridad del modelo no dice cuándo la imagen es rara.
+
+## ¿Y si el atacante no tiene el modelo?
+
+Todo lo anterior supone que el ataque se calcula con el mismo modelo que se ataca. Para ver qué pasa si no es así, ataqué el modelo de la semilla 0 y les mostré esas radiografías a los otros cuatro.
+
+Con 4 niveles de gris, los otros modelos bajaron de 83–90 % a 67–74 % de aciertos. Es una caída real, de 16 a 19 puntos, pero mucho menor que el 2–10 % que logra el ataque contra el propio modelo. Con 1 nivel bajaron solo de 3 a 5 puntos. Los ataques se transfieren entre modelos entrenados igual, pero se debilitan.
+
+## Lo que me llevo
+
+- **Probar con ruido al azar no mide robustez.** Aquí, 8 niveles de ruido al azar costaron 3 puntos y 4 niveles en la dirección del gradiente costaron más de 80.
+- **Si se va a medir, que sea con PGD.** FGSM dejó a los modelos con un 21 % de aciertos donde PGD los dejó en 0 %.
+- **La seguridad no avisa.** Los modelos se equivocaron con más de 95 % de seguridad en la mayoría de los casos con 2 niveles o más.
+- **Los errores no son simétricos.** En este conjunto es mucho más fácil inventar una neumonía que esconderla, y eso conviene saberlo antes de decidir qué error es más caro.
+
+Que alguien ataque a propósito una radiografía en un hospital no es lo más probable. @finlayson discuten por qué podría pasar, por ejemplo para cobrar un procedimiento a una aseguradora. Pero aunque nadie ataque, el resultado dice algo del modelo: hay radiografías muy parecidas a las de prueba, a 1 o 2 niveles de gris, que el modelo clasifica al revés y con mucha seguridad.
+
+## Límites
+
+- Un conjunto de datos, una arquitectura entrenada desde cero, cinco semillas, imágenes de 128 px. En imágenes de mayor resolución hay más píxeles para repartir el cambio, así que es probable que hagan falta todavía menos niveles.
+- Solo probé ataques con acceso al modelo y un ataque transferido. No probé ataques que solo ven la respuesta del modelo.
+- Usé PGD con 20 pasos y un solo inicio al azar. Un ataque más largo o con varios inicios podría bajar un poco más la exactitud. Por eso los números de esta nota son un techo de la robustez, no un piso.
+- No probé defensas, como el entrenamiento adversario de @madry. Esa sería la siguiente pregunta: cuánta robustez se gana y cuánta exactitud se pierde con estas mismas cinco redes.
+- Las imágenes de PneumoniaMNIST son una versión reducida de las originales. Un ataque sobre la imagen DICOM real del equipo, con 12 o 16 bits por píxel, sería distinto.
+
+## Código y datos
+
+Todo está en [lab/saliency](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/saliency): `robustness.py` corre los ataques y `robustness_figures.py` hace las figuras. Los resultados de cada modelo, incluida la exactitud antes de redondear a 8 bits, están en `results/robustness.json`. El resumen con los promedios y rangos de esta nota está en `results/robustness_summary.json`.
+
+## Referencias
