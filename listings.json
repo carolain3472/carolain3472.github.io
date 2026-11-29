@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/adversarial-xray/index.html",
       "/posts/calibration-shift/index.html",
       "/posts/hidden-order/index.html",
       "/posts/saliency-checks/index.html",
@@ -18,6 +19,7 @@
   {
     "listing": "/es/blog.html",
     "items": [
+      "/es/posts/adversarial-xray/index.html",
       "/es/posts/calibration-shift/index.html",
       "/es/posts/hidden-order/index.html",
       "/es/posts/saliency-checks/index.html",

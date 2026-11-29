@@ -86,3 +86,8 @@ body:has(.biz) #quarto-content{padding:0;margin:0}body:has(.biz) main{padding:0;
 .nts a{border:1px solid var(--line)}
 .nts .pic{border-bottom:1px solid var(--line)}
 .feat h3,.feat h3 a{font-weight:800!important;font-family:var(--h)}
+/* An odd last note card takes the full row, picture beside the text */
+.nts a:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+.nts a:last-child:nth-child(odd) .pic{flex:1 1 50%;border-bottom:0;border-right:1px solid var(--line)}
+.nts a:last-child:nth-child(odd) .tx{flex:1 1 50%;justify-content:center}
+@media(max-width:820px){.nts a:last-child:nth-child(odd){flex-direction:column}.nts a:last-child:nth-child(odd) .pic{border-right:0;border-bottom:1px solid var(--line)}}

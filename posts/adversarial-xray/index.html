@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carolain Jiménez Bedoya">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="Random noise of up to 8 gray levels barely moved the models. A change of 4 gray levels in the chosen direction left them under 10% correct, and wrong with more than 95% confidence.">
+
+<title>How much must a chest X-ray change for a CNN to change its diagnosis? FGSM, PGD and random noise on five models – Carolain Jiménez Bedoya</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../brand.css">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carolain Jiménez Bedoya</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../business.html"> 
+<span class="menu-text">AI for business</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../explorations.html"> 
+<span class="menu-text">Explorations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">All notes</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/carolain3472"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../es/index.html"> 
+<span class="menu-text">ES</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+   
+  <ul>
+  <li><a href="#the-setup" id="toc-the-setup" class="nav-link active" data-scroll-target="#the-setup">The setup</a></li>
+  <li><a href="#random-noise-does-almost-nothing" id="toc-random-noise-does-almost-nothing" class="nav-link" data-scroll-target="#random-noise-does-almost-nothing">Random noise does almost nothing</a></li>
+  <li><a href="#one-x-ray" id="toc-one-x-ray" class="nav-link" data-scroll-target="#one-x-ray">One X-ray</a></li>
+  <li><a href="#it-is-easier-to-push-towards-pneumonia" id="toc-it-is-easier-to-push-towards-pneumonia" class="nav-link" data-scroll-target="#it-is-easier-to-push-towards-pneumonia">It is easier to push towards “pneumonia”</a></li>
+  <li><a href="#they-are-wrong-and-sure" id="toc-they-are-wrong-and-sure" class="nav-link" data-scroll-target="#they-are-wrong-and-sure">They are wrong and sure</a></li>
+  <li><a href="#what-if-the-attacker-does-not-have-the-model" id="toc-what-if-the-attacker-does-not-have-the-model" class="nav-link" data-scroll-target="#what-if-the-attacker-does-not-have-the-model">What if the attacker does not have the model?</a></li>
+  <li><a href="#what-i-take-from-this" id="toc-what-i-take-from-this" class="nav-link" data-scroll-target="#what-i-take-from-this">What I take from this</a></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  <li><a href="#code-and-data" id="toc-code-and-data" class="nav-link" data-scroll-target="#code-and-data">Code and data</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How much must a chest X-ray change for a CNN to change its diagnosis? FGSM, PGD and random noise on five models</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">research</div>
+    <div class="quarto-category">medical imaging</div>
+    <div class="quarto-category">trustworthy AI</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Random noise of up to 8 gray levels barely moved the models. A change of 4 gray levels in the chosen direction left them under 10% correct, and wrong with more than 95% confidence.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carolain Jiménez Bedoya </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 29, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A common way to check whether an image model is robust is to add noise to the test images and see whether it is still right. If it is, the model is called stable.</p>
+<p>It has been known since 2014 that this is not enough <span class="citation" data-cites="szegedy goodfellow">(<a href="#ref-szegedy" role="doc-biblioref">Szegedy et al. 2014</a>; <a href="#ref-goodfellow" role="doc-biblioref">Goodfellow et al. 2015</a>)</span>. A network can resist random noise and fail under a change just as small if that change goes in the right direction. These changes are called <em>adversarial examples</em>. How serious they are in medicine has been discussed for years <span class="citation" data-cites="finlayson ma">(<a href="#ref-finlayson" role="doc-biblioref">Finlayson et al. 2019</a>; <a href="#ref-ma" role="doc-biblioref">Ma et al. 2021</a>)</span>.</p>
+<p>I wanted to measure it myself, with numbers that can be checked one by one: how much does a chest X-ray have to change for the model to change its diagnosis, and how confident is the model once it has changed?</p>
+<section id="the-setup" class="level2">
+<h2 class="anchored" data-anchor-id="the-setup">The setup</h2>
+<p>I used the same five ResNet-18 models as in the notes on <a href="../saliency-checks/">heat maps</a> and <a href="../calibration-shift/">calibration</a>, trained on PneumoniaMNIST <span class="citation" data-cites="medmnist">(<a href="#ref-medmnist" role="doc-biblioref">Yang et al. 2023</a>)</span> at 128 × 128 pixels with five different seeds. The images are pediatric chest X-rays <span class="citation" data-cites="kermany">(<a href="#ref-kermany" role="doc-biblioref"><span class="nocase">Kermany et al.</span> 2018</a>)</span>, normal or with pneumonia. Without any change, the models get between 82.7% and 89.7% of the 624 test X-rays right.</p>
+<p>I measured the size of the change in <strong>gray levels</strong>. Each pixel of the saved image is a whole number between 0 and 255. A change of 2 levels means that no pixel went up or down by more than 2 of those 255, less than 1% of the range. This measure is called the L∞ norm and it is the usual one in this field.</p>
+<p>I compared three changes of the same size:</p>
+<ul>
+<li><strong>Random noise.</strong> Each pixel goes up or down by exactly that number of levels, at random. This is the control: it is the same size as the attacks, but it points nowhere.</li>
+<li><strong>FGSM</strong> <span class="citation" data-cites="goodfellow">(<a href="#ref-goodfellow" role="doc-biblioref">Goodfellow et al. 2015</a>)</span>. It computes which way each pixel should move to make the model more wrong (the sign of the gradient of the loss) and takes a single step of that size in that direction.</li>
+<li><strong>PGD</strong> <span class="citation" data-cites="madry">(<a href="#ref-madry" role="doc-biblioref">Madry et al. 2018</a>)</span>. It does the same in 20 small steps. After each step it clips the change so that no pixel goes beyond the allowed size. It is the standard attack for measuring robustness, because it searches better than FGSM.</li>
+</ul>
+<p>After each attack I rounded the image to whole numbers, as it would be if it were saved as PNG. So every result corresponds to an image that could really exist. Changes smaller than half a gray level disappear with that rounding, which is why the figures start at 1.</p>
+<p>The attacks use the model they attack (its weights and its gradient). At the end I also tested what happens when one model is attacked and the image is shown to another.</p>
+</section>
+<section id="random-noise-does-almost-nothing" class="level2">
+<h2 class="anchored" data-anchor-id="random-noise-does-almost-nothing">Random noise does almost nothing</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="curves.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Accuracy of the five models by size of the change. The line is the mean and the band goes from the worst to the best model."><img src="curves.png" class="img-fluid figure-img" alt="Three lines. Random noise stays near 0.87 up to 8 levels. FGSM drops to 0.21. PGD drops to 0.48 at 2 levels, 0.05 at 4 and 0 at 6."></a></p>
+<figcaption>Accuracy of the five models by size of the change. The line is the mean and the band goes from the worst to the best model.</figcaption>
+</figure>
+</div>
+<p>With random noise of 8 levels, mean accuracy went from 87.6% to 84.7%. The worst model lost 5 points. Had I only run that test, I would have concluded that the models are stable.</p>
+<p>With the same size, but in the direction PGD chooses, the story is different:</p>
+<table class="caption-top table">
+<caption>Mean accuracy of the five models. In brackets, the worst and the best model.</caption>
+<thead>
+<tr class="header">
+<th>Largest change</th>
+<th>Random noise</th>
+<th>FGSM</th>
+<th>PGD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 levels</td>
+<td>87.6%</td>
+<td>87.6%</td>
+<td>87.6%</td>
+</tr>
+<tr class="even">
+<td>1 level</td>
+<td>87.5%</td>
+<td>72.3%</td>
+<td>70.8% (67.9–72.4)</td>
+</tr>
+<tr class="odd">
+<td>2 levels</td>
+<td>87.4%</td>
+<td>57.5%</td>
+<td>48.2% (41.8–53.4)</td>
+</tr>
+<tr class="even">
+<td>4 levels</td>
+<td>87.0%</td>
+<td>37.9%</td>
+<td>4.8% (1.6–9.6)</td>
+</tr>
+<tr class="odd">
+<td>6 levels</td>
+<td>86.3%</td>
+<td>26.8%</td>
+<td>0.1%</td>
+</tr>
+<tr class="even">
+<td>8 levels</td>
+<td>84.7%</td>
+<td>20.9%</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>At 4 gray levels, no model got more than 10% of the X-rays right. At 6, practically none.</p>
+<p>FGSM falls short. At 8 levels the models were still 21% correct against FGSM and 0% against PGD. If robustness is measured only with FGSM, the model looks stronger than it is. That is why <span class="citation" data-cites="madry">Madry et al. (<a href="#ref-madry" role="doc-biblioref">2018</a>)</span> propose evaluating with PGD.</p>
+</section>
+<section id="one-x-ray" class="level2">
+<h2 class="anchored" data-anchor-id="one-x-ray">One X-ray</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="A normal X-ray that the model classified correctly with 98.2% confidence, before and after PGD with 2 gray levels. In the middle, the difference multiplied by 100 so it can be seen."><img src="example.png" class="img-fluid figure-img" alt="Three panels. On the left the original X-ray, classified normal with 98.2 percent. In the middle a pattern of orange and blue dots with no recognizable shape. On the right the attacked X-ray, which looks the same as the original, classified pneumonia with more than 99.9 percent."></a></p>
+<figcaption>A normal X-ray that the model classified correctly with 98.2% confidence, before and after PGD with 2 gray levels. In the middle, the difference multiplied by 100 so it can be seen.</figcaption>
+</figure>
+</div>
+<p>The two X-rays look the same. The change touches 95% of the pixels, none by more than 2 levels, and it has no shape: no patch appears in the lung, nothing a radiologist would call pneumonia. Even so, the model went from “normal, 98.2%” to “pneumonia, more than 99.9%”.</p>
+</section>
+<section id="it-is-easier-to-push-towards-pneumonia" class="level2">
+<h2 class="anchored" data-anchor-id="it-is-easier-to-push-towards-pneumonia">It is easier to push towards “pneumonia”</h2>
+<p>I took the X-rays each model classified correctly and looked for the smallest change that flipped them.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="direction.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Share of correctly classified X-rays that flip under PGD, by size of the change, split by the true class."><img src="direction.png" class="img-fluid figure-img" alt="Two curves. Normal X-rays flip earlier: 56 percent at 1 level and 91 percent at 2. Pneumonia X-rays flip later: 4 percent at 1 level, 26 percent at 2 and 92 percent at 4."></a></p>
+<figcaption>Share of correctly classified X-rays that flip under PGD, by size of the change, split by the true class.</figcaption>
+</figure>
+</div>
+<p>At 1 gray level, on average 56% of the normal X-rays flipped and only 4% of the pneumonia ones. At 2 levels, 91% against 26%. Flipping almost all the pneumonia X-rays took 4 levels.</p>
+<p>The models are closer to saying “pneumonia” than to saying “normal”. This fits what I saw in the <a href="../calibration-shift/">calibration note</a>: 74% of the training X-rays have pneumonia, and the models already made many more false positives than false negatives. I did not test that this is the cause; that would take training with balanced classes and repeating the attack.</p>
+</section>
+<section id="they-are-wrong-and-sure" class="level2">
+<h2 class="anchored" data-anchor-id="they-are-wrong-and-sure">They are wrong and sure</h2>
+<p>What matters most to me for clinical use is how confident the model is once the attack has worked.</p>
+<ul>
+<li>At 1 gray level, the mean confidence in the wrong answer was 83% to 89% depending on the model, and between 37% and 50% of those answers were above 95%.</li>
+<li>At 2 levels, between 60% and 72% of the wrong answers were above 95%.</li>
+<li>At 4 levels, between 75% and 95%.</li>
+</ul>
+<p>A confidence threshold, such as “if the model says less than 95%, a person checks it”, does not catch these cases. It is the same problem as in the calibration note, reached another way: the model’s confidence does not tell when an image is odd.</p>
+</section>
+<section id="what-if-the-attacker-does-not-have-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-the-attacker-does-not-have-the-model">What if the attacker does not have the model?</h2>
+<p>Everything above assumes that the attack is computed with the same model that is attacked. To see what happens otherwise, I attacked the seed-0 model and showed those X-rays to the other four.</p>
+<p>At 4 gray levels, the other models went from 83–90% to 67–74% correct. It is a real drop, of 16 to 19 points, but much smaller than the 2–10% the attack achieves against its own model. At 1 level they dropped only 3 to 5 points. Attacks transfer between models trained the same way, but they get weaker.</p>
+</section>
+<section id="what-i-take-from-this" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-take-from-this">What I take from this</h2>
+<ul>
+<li><strong>Testing with random noise does not measure robustness.</strong> Here, 8 levels of random noise cost 3 points and 4 levels along the gradient cost more than 80.</li>
+<li><strong>If you measure it, use PGD.</strong> FGSM left the models 21% correct where PGD left them at 0%.</li>
+<li><strong>Confidence gives no warning.</strong> The models were wrong with more than 95% confidence in most cases at 2 levels or more.</li>
+<li><strong>The errors are not symmetric.</strong> In this dataset it is much easier to invent a pneumonia than to hide one, and that is worth knowing before deciding which error is more costly.</li>
+</ul>
+<p>Someone deliberately attacking an X-ray in a hospital is not the most likely scenario. <span class="citation" data-cites="finlayson">Finlayson et al. (<a href="#ref-finlayson" role="doc-biblioref">2019</a>)</span> discuss why it could happen, for example to bill an insurer for a procedure. But even if nobody attacks, the result says something about the model: there are X-rays very close to the test ones, 1 or 2 gray levels away, that the model classifies the other way round and with high confidence.</p>
+</section>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">Limits</h2>
+<ul>
+<li>One dataset, one architecture trained from scratch, five seeds, 128 px images. Higher-resolution images have more pixels to spread the change over, so even fewer levels will probably be needed.</li>
+<li>I only tested attacks with access to the model and one transferred attack. I did not test attacks that only see the model’s answer.</li>
+<li>I used PGD with 20 steps and a single random start. A longer attack or several starts could lower accuracy a bit more. So the numbers in this note are a ceiling on robustness, not a floor.</li>
+<li>I did not test defenses, such as the adversarial training of <span class="citation" data-cites="madry">Madry et al. (<a href="#ref-madry" role="doc-biblioref">2018</a>)</span>. That would be the next question: how much robustness is gained and how much accuracy is lost with these same five networks.</li>
+<li>PneumoniaMNIST images are a reduced version of the originals. An attack on the scanner’s real DICOM image, with 12 or 16 bits per pixel, would be different.</li>
+</ul>
+</section>
+<section id="code-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="code-and-data">Code and data</h2>
+<p>Everything is in <a href="https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/saliency">lab/saliency</a>: <code>robustness.py</code> runs the attacks and <code>robustness_figures.py</code> makes the figures. The results of each model, including accuracy before rounding to 8 bits, are in <code>results/robustness.json</code>. The summary with the means and ranges in this note is in <code>results/robustness_summary.json</code>.</p>
+</section>
+<section id="references" class="level2">
+
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-finlayson" class="csl-entry" role="listitem">
+Finlayson, Samuel G., John D. Bowers, Joichi Ito, Jonathan L. Zittrain, Andrew L. Beam, and Isaac S. Kohane. 2019. <span>“Adversarial Attacks on Medical Machine Learning.”</span> <em>Science</em> 363 (6433): 1287–89. <a href="https://doi.org/10.1126/science.aaw4399">https://doi.org/10.1126/science.aaw4399</a>.
+</div>
+<div id="ref-goodfellow" class="csl-entry" role="listitem">
+Goodfellow, Ian J., Jonathon Shlens, and Christian Szegedy. 2015. <span>“Explaining and Harnessing Adversarial Examples.”</span> <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/1412.6572">https://arxiv.org/abs/1412.6572</a>.
+</div>
+<div id="ref-kermany" class="csl-entry" role="listitem">
+<span class="nocase">Kermany, Daniel S., Michael Goldbaum, Wenjia Cai, et al.</span> 2018. <span>“Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning.”</span> <em>Cell</em> 172 (5): 1122–31. <a href="https://doi.org/10.1016/j.cell.2018.02.010">https://doi.org/10.1016/j.cell.2018.02.010</a>.
+</div>
+<div id="ref-ma" class="csl-entry" role="listitem">
+Ma, Xingjun, Yuhao Niu, Lin Gu, et al. 2021. <span>“Understanding Adversarial Attacks on Deep Learning Based Medical Image Analysis Systems.”</span> <em>Pattern Recognition</em> 110: 107332. <a href="https://doi.org/10.1016/j.patcog.2020.107332">https://doi.org/10.1016/j.patcog.2020.107332</a>.
+</div>
+<div id="ref-madry" class="csl-entry" role="listitem">
+Madry, Aleksander, Aleksandar Makelov, Ludwig Schmidt, Dimitris Tsipras, and Adrian Vladu. 2018. <span>“Towards Deep Learning Models Resistant to Adversarial Attacks.”</span> <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/1706.06083">https://arxiv.org/abs/1706.06083</a>.
+</div>
+<div id="ref-szegedy" class="csl-entry" role="listitem">
+Szegedy, Christian, Wojciech Zaremba, Ilya Sutskever, et al. 2014. <span>“Intriguing Properties of Neural Networks.”</span> <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/1312.6199">https://arxiv.org/abs/1312.6199</a>.
+</div>
+<div id="ref-medmnist" class="csl-entry" role="listitem">
+Yang, Jiancheng, Rui Shi, Donglai Wei, et al. 2023. <span>“MedMNIST V2 - a Large-Scale Lightweight Benchmark for 2D and 3D Biomedical Image Classification.”</span> <em>Scientific Data</em> 10: 41. <a href="https://doi.org/10.1038/s41597-022-01721-8">https://doi.org/10.1038/s41597-022-01721-8</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script>
+(()=>{const es=/^\/es(\/|$)/.test(location.pathname),p=location.pathname,other=es?p.replace(/^\/es/,"")||"/":"/es"+p;
+const nav=document.querySelector(".navbar");if(!nav)return;
+const sel=[...nav.querySelectorAll("a.nav-link")].find(a=>a.textContent.trim()==="ES");if(!sel)return;
+sel.href=other;sel.hreflang=es?"en":"es";sel.classList.remove("active");sel.classList.add("langsel");
+sel.innerHTML=es?"<span>EN</span><b>ES</b>":"<b>EN</b><span>ES</span>";sel.setAttribute("aria-label",es?"See this page in English":"Ver esta página en español");
+if(es){const M={"Research":["Investigación","research.html"],"AI for business":["IA para empresas","business.html"],"Explorations":["Exploraciones","explorations.html"],"All notes":["Todas las notas","blog.html"]};
+nav.querySelectorAll("a.nav-link").forEach(a=>{const m=M[a.textContent.trim()];if(!m)return;(a.querySelector(".menu-text")||a).textContent=m[0];a.href="/es/"+m[1];a.classList.toggle("active",p==="/es/"+m[1])});
+nav.querySelectorAll("a.navbar-brand").forEach(b=>b.href="/es/")}
+const c=sel.cloneNode(true);c.classList.add("langm");const q=nav.querySelector(".quarto-navbar-tools")||nav.querySelector("#quarto-search");(q?q.parentNode.insertBefore(c,q):nav.append(c));
+const h=document.createElement("link");h.rel="alternate";h.hreflang=es?"en":"es";h.href=location.origin+other;document.head.append(h)})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/carolain3472\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
