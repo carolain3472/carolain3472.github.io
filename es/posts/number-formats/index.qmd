@@ -1,0 +1,50 @@
+---
+title: "Puntos y comas: 1.560 cifras colombianas leídas por tres modelos"
+description: "Esperaba que los modelos leyeran $3.500 como tres pesos y medio. De 1.560 lecturas fallaron en una, y fue por la frase que yo había puesto para evitarlo."
+author: "Carolain Jiménez Bedoya"
+date: 2026-11-29
+categories: [empresas]
+image: formats.png
+lang: es
+toc: true
+toc-title: "En esta nota"
+---
+
+En Colombia escribimos $3.500 para decir tres mil quinientos pesos. En Estados Unidos ese mismo 3.500 es tres y medio. Los modelos de lenguaje aprendieron sobre todo de textos en inglés, así que yo daba por hecho que en algún momento iban a leer mal una factura nuestra y a registrar mil veces menos, o mil veces más.
+
+Quise contar cuántas veces pasa. Casi nunca pasó.
+
+## Lo que probé
+
+Escribí 140 líneas inventadas, como las que le llegan a un negocio: una factura de cemento, un débito en el extracto, una cuenta de cobro, el tiquete del supermercado, un mensaje del proveedor por WhatsApp y hasta el cuaderno de fiados de una tienda. En cada línea el valor estaba escrito de una de 14 formas. Están todas en la tabla de abajo.
+
+Al modelo le pedí una sola cosa: el valor en pesos, como número. Usé tres modelos (Haiku 4.5, Haiku 5.5 y Sonnet 5.5) y dos prompts. El primero es el que escribiría cualquiera: "eres el asistente contable de un negocio en Colombia, dame el valor". El segundo le agrega una frase: "En Colombia el punto separa los miles y la coma separa los decimales", con dos ejemplos.
+
+Las 40 líneas que escriben los miles con coma, como hacen muchos datáfonos y algunos bancos cuando uno descarga el extracto, las corrí cuatro veces, porque ahí era donde esperaba los errores. En total fueron 1.560 lecturas y costaron 2,50 dólares.
+
+## Lo que salió
+
+![Un ejemplo de cada formato y cuántas lecturas salieron bien, sumando los tres modelos y los dos prompts.](formats.png){fig-alt="Tabla de 14 filas. Cada fila muestra un valor escrito de una forma distinta y el número de lecturas correctas. Todas están completas, 60 de 60 o 240 de 240, menos la fila 631,000 COP, con 239 de 240."}
+
+Leyeron bien $3.500, los $4'500.000 con el apóstrofo de los millones, los "133k" del cuaderno y los "$7,8 millones" y "$481 mil" de WhatsApp. En la factura de importación iban en la misma línea los dólares en formato de Estados Unidos, la TRM en formato colombiano y el total en pesos, y tampoco se confundieron.
+
+El único error fue de Haiku 5.5, con el segundo prompt. La línea del extracto decía "COMPRA TARJETA DEBITO | 701,000 | COP" y el modelo respondió 701 pesos. Yo le había dicho que en Colombia la coma separa los decimales, y aplicó la regla aunque una compra de 701 pesos con tarjeta no tiene sentido. Los otros dos modelos, con el mismo prompt, la leyeron bien. El mismo Haiku 5.5 también la leyó bien en las otras tres repeticiones.
+
+Una vez en 1.560 no es un patrón. Pero sí muestra por dónde se rompe esto. Al modelo no lo confundió el formato colombiano. Lo confundió una regla mía que contradecía lo que estaba escrito en la línea.
+
+## Lo que haría en un negocio
+
+1. **No me preocuparía por el formato de las cifras.** Con estos modelos, leer un valor colombiano funciona. Si el tiempo es poco, hay riesgos más grandes: que el modelo haga las sumas ([que el modelo lea y que un programa sume](../who-does-the-math/)) y que el documento traiga instrucciones escondidas ([una orden escondida en una factura](../hidden-order/)).
+2. **Cuidado con las reglas absolutas en el prompt.** "La coma es decimal" es cierto en una factura nuestra y falso en el extracto de varios bancos. Si los documentos llegan de muchas partes, es mejor pedirle al modelo que respete el formato que trae cada uno.
+3. **Pon una revisión de tamaño.** Un error de formato casi siempre multiplica o divide por mil, o por cien. Una regla sencilla en el programa, como comparar el valor con lo que normalmente cobra ese proveedor, lo atrapa aunque el modelo no se dé cuenta.
+
+## Límites
+
+- Las líneas son cortas y limpias, y las escribí yo. Un PDF escaneado o la foto de un tiquete arrugado traen errores de lectura que aquí no aparecen.
+- Pedí un solo valor por línea. Una factura con veinte productos y descuentos es otra prueba.
+- Probé tres modelos de una sola empresa. Modelos más pequeños o de otras empresas pueden no hacerlo igual de bien.
+- Los modelos cambian. Esto es lo que hicieron en noviembre de 2026.
+
+## Código y datos
+
+Las 140 líneas, los dos prompts y las 1.560 respuestas completas están en [lab/number-formats](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/number-formats).

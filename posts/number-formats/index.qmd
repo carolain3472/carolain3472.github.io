@@ -1,0 +1,49 @@
+---
+title: "Dots and commas: 1,560 Colombian amounts read by three models"
+description: "I expected the models to read $3.500 as three and a half pesos. Out of 1,560 readings they got one wrong, and it was because of the sentence I had added to prevent it."
+author: "Carolain Jiménez Bedoya"
+date: 2026-11-29
+categories: [business]
+image: formats.png
+lang: en
+toc: true
+---
+
+In Colombia we write $3.500 for three thousand five hundred pesos. In the United States that same 3.500 is three and a half. Language models learned mostly from English text, so I took it for granted that at some point they would misread one of our invoices and record a thousand times less, or a thousand times more.
+
+I wanted to count how often that happens. It almost never did.
+
+## What I tested
+
+I wrote 140 invented lines, like the ones a small business receives: a cement invoice, a debit on a bank statement, a payment request, a supermarket ticket, a WhatsApp message from a supplier and even the credit notebook of a corner shop. In each line the amount was written in one of 14 ways. They are all in the table below.
+
+I asked the model for one thing only: the amount in pesos, as a number. I used three models (Haiku 4.5, Haiku 5.5 and Sonnet 5.5) and two prompts. The first is the one anyone would write: "you are the bookkeeping assistant of a business in Colombia, give me the amount". The second adds one sentence: "In Colombia the dot separates thousands and the comma separates decimals", with two examples.
+
+The 40 lines that write thousands with a comma, as many card terminals do and as some banks do when you download a statement, I ran four times, because that is where I expected the errors. In total there were 1,560 readings and they cost 2.50 dollars.
+
+## What came out
+
+![One example of each format and how many readings were right, adding up the three models and the two prompts. The lines were in Spanish.](formats.png){fig-alt="Table of 14 rows. Each row shows an amount written in a different way and the number of correct readings. All are complete, 60 of 60 or 240 of 240, except the row 631,000 COP, with 239 of 240."}
+
+They read $3.500 correctly, and $4'500.000 with the apostrophe for millions, the "133k" in the notebook and the "$7,8 millones" and "$481 mil" on WhatsApp. On the import invoice, the dollars in US format, the exchange rate in Colombian format and the total in pesos were all on the same line, and they did not get confused either.
+
+The only error was by Haiku 5.5, with the second prompt. The statement line said "COMPRA TARJETA DEBITO | 701,000 | COP" and the model answered 701 pesos. I had told it that in Colombia the comma separates decimals, and it applied the rule even though a 701-peso card purchase makes no sense. The other two models, with the same prompt, read it correctly. Haiku 5.5 itself read it correctly in the other three repeats.
+
+Once in 1,560 is not a pattern. But it does show where this breaks. The model was not confused by the Colombian format. It was confused by a rule of mine that contradicted what was written on the line.
+
+## What I would do in a business
+
+1. **I would not worry about the format of the amounts.** With these models, reading a Colombian amount works. If time is short, there are bigger risks: letting the model do the sums ([let the model read and a program add](../who-does-the-math/)) and documents that carry hidden instructions ([a hidden order in an invoice](../hidden-order/)).
+2. **Be careful with absolute rules in the prompt.** "The comma is a decimal" is true on one of our invoices and false on the statements of several banks. If documents come from many places, it is better to ask the model to respect the format each one uses.
+3. **Add a size check.** A format error almost always multiplies or divides by a thousand, or by a hundred. A simple rule in the program, such as comparing the amount with what that supplier usually charges, catches it even if the model does not notice.
+
+## Limits
+
+- The lines are short and clean, and I wrote them. A scanned PDF or a photo of a crumpled ticket brings reading errors that do not appear here.
+- I asked for one amount per line. An invoice with twenty items and discounts is a different test.
+- I tested three models from a single company. Smaller models or models from other companies may not do as well.
+- Models change. This is what they did in November 2026.
+
+## Code and data
+
+The 140 lines, the two prompts and the 1,560 full answers are in [lab/number-formats](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/number-formats).

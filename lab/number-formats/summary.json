@@ -1,0 +1,94 @@
+{
+ "readings": 1560,
+ "correct": 1559,
+ "cost_usd": 2.5,
+ "by": {
+  "format:puntos_miles": [
+   60,
+   60
+  ],
+  "model:claude-haiku-4-5": [
+   520,
+   520
+  ],
+  "system:plain": [
+   780,
+   780
+  ],
+  "format:puntos_y_coma": [
+   60,
+   60
+  ],
+  "format:un_grupo": [
+   60,
+   60
+  ],
+  "format:un_grupo_sin_signo": [
+   60,
+   60
+  ],
+  "format:apostrofe": [
+   60,
+   60
+  ],
+  "format:millones_palabra": [
+   60,
+   60
+  ],
+  "format:mil_palabra": [
+   60,
+   60
+  ],
+  "format:k": [
+   60,
+   60
+  ],
+  "format:dolares_al_lado": [
+   60,
+   60
+  ],
+  "format:formato_ee_uu": [
+   60,
+   60
+  ],
+  "system:format": [
+   779,
+   780
+  ],
+  "format:coma_un_grupo": [
+   240,
+   240
+  ],
+  "format:coma_un_grupo_csv": [
+   239,
+   240
+  ],
+  "format:coma_varios_grupos": [
+   240,
+   240
+  ],
+  "format:millones_punto": [
+   240,
+   240
+  ],
+  "model:claude-haiku-5-5": [
+   519,
+   520
+  ],
+  "model:claude-sonnet-5-5": [
+   520,
+   520
+  ]
+ },
+ "wrong": [
+  {
+   "model": "claude-haiku-5-5",
+   "system": "format",
+   "format": "coma_un_grupo_csv",
+   "text": "Exportación CSV del banco | 2026-11-05 | COMPRA TARJETA DEBITO | 701,000 | COP",
+   "true": 701000,
+   "read": 701.0,
+   "raw": "{\"valor\": 701}"
+  }
+ ]
+}
