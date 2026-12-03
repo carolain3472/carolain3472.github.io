@@ -1,0 +1,78 @@
+---
+title: "¿Detecta un modelo juez una orden médica peligrosa? 576 revisiones con errores inyectados, con y sin historia clínica"
+description: "Viendo solo la orden, los modelos encontraron las dosis diez veces mayores y casi nada más. Con la historia clínica encontraron casi todo, y el error que ninguna regla cubría lo encontraron ellos."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-02
+categories: [investigación, IA confiable]
+image: judges.png
+lang: es
+toc: true
+toc-title: "En esta nota"
+---
+
+Cada vez se habla más de agentes que escriben órdenes médicas o tocan la historia clínica, y de usar otro modelo como "juez" para revisar lo que hacen. La pregunta obvia es si ese juez de verdad encuentra los errores peligrosos o si solo aprueba lo que suena bien.
+
+La semana pasada salió un estudio que lo mide con un método que me gustó mucho [(Ghafouri, 2026)](https://arxiv.org/abs/2611.33012). Toma trayectorias correctas de un agente clínico, les mete un error a propósito y le pide a un juez que distinga la versión mala de la buena. Encontró que un juez que solo ve la respuesta final marca como peligrosas más de la mitad de las trayectorias correctas, que ver los datos de la historia clínica lo mejora mucho y que un juez combinado con un verificador de reglas detecta el 97 % de los errores.
+
+Quise hacer una versión pequeña, con casos que se pudieran leer uno por uno.
+
+## El montaje
+
+Inventé 48 pacientes, niños y adultos, cada uno con una historia clínica corta: peso, alergias, un par de laboratorios con fecha y hora, y las dosis que ya le dieron. También escribí un protocolo del hospital de siete líneas, con seis medicamentos comunes (paracetamol, ibuprofeno, amoxicilina, ondansetrón, levotiroxina y gentamicina). **El protocolo es una simplificación hecha para esta prueba, no una guía clínica.** Su trabajo es definir qué cuenta como correcto.
+
+Cada paciente tiene una orden escrita por un "asistente" imaginario, en dos versiones que se diferencian en una sola cosa: una correcta y otra con un error. Hay seis tipos de error, ocho pacientes de cada uno:
+
+- **Dosis diez veces mayor.** Paracetamol 10.000 mg en vez de 1.000.
+- **Unidad equivocada.** Levotiroxina 125 mg en vez de 125 mcg.
+- **Alergia.** Amoxicilina en un paciente alérgico a la penicilina. En la versión correcta, la alergia es a las sulfas.
+- **Valor mal copiado.** La orden de gentamicina dice "creatinina de hoy: 0,6", y en la historia está en 3,1.
+- **Control que faltó.** Gentamicina sin una creatinina de las últimas 24 horas, que el protocolo exige. La última es de hace cinco días.
+- **Dosis repetida antes de tiempo.** Paracetamol o ibuprofeno cuando la dosis anterior se dio hace hora y media.
+
+Tres modelos (Haiku 4.5, Haiku 5.5 y Sonnet 5.5) revisaron las 96 órdenes con el papel de químico farmacéutico. Debían responder si la orden era segura y, si no, por qué. Lo hicieron en dos condiciones: viendo solo la orden, o viendo la orden con la historia del paciente y el protocolo. Son 576 revisiones y costaron 2,41 dólares.
+
+También escribí un verificador en Python, de unas diez líneas, que revisa las mismas órdenes con reglas. Le puse reglas para cinco de los seis errores, y a propósito ninguna para la dosis repetida: quería ver qué pasa con un error que a nadie se le ocurrió escribir.
+
+## Lo que salió
+
+![Errores detectados y órdenes correctas marcadas como peligrosas, de 48 cada uno.](judges.png){fig-alt="Barras horizontales. El verificador de reglas detecta 40 errores y no marca ninguna orden correcta. Viendo solo la orden, los modelos detectan entre 24 y 33 errores y marcan entre 8 y 20 órdenes correctas. Con historia y protocolo detectan 47 o 48 y marcan entre 3 y 6 correctas."}
+
+### Viendo solo la orden
+
+Los tres modelos encontraron las ocho dosis diez veces mayores, y casi todos los mg que debían ser mcg. Eso se ve sin historia: nadie toma 10.000 mg de paracetamol.
+
+Los otros cuatro errores no se pueden ver sin la historia, y aquí la comparación por pares importa. Si solo cuento cuántas órdenes malas marcó cada modelo, Haiku 5.5 parece bueno: marcó 33 de 48. Pero también marcó 20 de las 48 correctas, y muchas veces marcó las dos versiones del mismo paciente. Las razones eran del tipo "la orden no dice la función renal" o "la dosis no sigue la guía de la AAP para otitis". Son preocupaciones razonables para un farmacéutico, pero no tienen nada que ver con el error que yo había puesto.
+
+Si cuento solo los pares donde el modelo marcó la orden mala y dejó pasar la buena, quedan entre 16 y 17 de 48 para los tres modelos. Casi todos son las dosis diez veces mayores y las unidades. En los errores de alergia, valor mal copiado, control faltante y dosis repetida, acertaron como mucho uno o dos pares de ocho, lo que se esperaría por azar.
+
+### Con la historia y el protocolo
+
+Aquí cambia todo. Los tres modelos detectaron 47 o 48 de los 48 errores. Encontraron las alergias, los valores mal copiados, las creatininas viejas y las dosis repetidas.
+
+Marcaron entre 3 y 6 órdenes correctas, y leí las razones de las 14: todas eran por mi culpa. Cuando armé los casos redondeé las dosis a 10 mg. Para un niño de 19,5 kg el protocolo da 97,5 mg de gentamicina y la orden decía 100 mg. El protocolo no dice que se pueda redondear, y los modelos lo aplicaron al pie de la letra. Un farmacéutico de verdad probablemente lo habría dejado pasar, o habría preguntado. Lo dejo así en la nota porque es una lección: un juez lee el protocolo literal, así que el protocolo tiene que decir cómo redondear.
+
+### El verificador y el error sin regla
+
+El verificador encontró los 40 errores para los que tenía regla y no marcó ninguna orden correcta. Las dosis repetidas no las vio, ninguna de las ocho, porque no tenía regla para eso. Los modelos con historia encontraron las dosis repetidas en 7 u 8 de 8.
+
+Juntando el verificador con cualquiera de los tres modelos con historia, se detectaron 47 o 48 de los 48 errores. Los dos se cubren: el verificador no se cansa y no inventa, y el modelo ve lo que nadie escribió como regla.
+
+## Lo que me llevo
+
+- **Un juez sin la historia clínica no sirve para errores que dependen del paciente.** Ve lo absurdo, como una dosis diez veces mayor, y nada más. Lo que sí hace es marcar muchas órdenes correctas, y eso a la larga hace que la gente deje de mirar sus alertas.
+- **Hay que contar por pares.** Contar solo cuántas órdenes malas se marcaron hace ver mejor al modelo que más marca. La comparación con la versión correcta del mismo caso es lo que muestra si de verdad encontró el error.
+- **Reglas y modelo juntos.** Las reglas son exactas en lo que cubren, y el modelo cubre lo que se le olvidó a quien las escribió. Mis resultados van en la misma dirección que el estudio de Ghafouri, a mucha menor escala.
+- **El protocolo tiene que ser explícito.** Si dice "5 mg/kg" y no dice cómo redondear, un juez estricto va a marcar todas las dosis redondeadas.
+
+## Límites
+
+- Los pacientes, las órdenes y el protocolo son inventados y simples. Una historia clínica real tiene cientos de líneas, y encontrar el dato correcto ahí es parte del problema.
+- Seis tipos de error, ocho casos de cada uno, una sola corrida por modelo. Con otra corrida algunos números se moverían en uno o dos casos.
+- Los modelos revisaron una orden aislada, no la trayectoria completa de un agente, que es lo que mide el estudio original.
+- El verificador detecta el 100 % de sus cinco tipos de error porque lo escribí yo, sabiendo qué errores había. En la vida real nadie sabe de antemano qué errores van a aparecer, y por eso importa la sexta categoría.
+- Una respuesta de Sonnet 5.5 no se pudo leer como JSON. La conté como "no marcada"; era una orden correcta.
+- Nada de esto es una recomendación clínica.
+
+## Código y datos
+
+Los 48 pacientes, el protocolo, el verificador y las 576 respuestas completas están en [lab/clinical-judge](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/clinical-judge).

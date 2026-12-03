@@ -1,0 +1,77 @@
+---
+title: "Does an LLM judge catch an unsafe medication order? 576 reviews with injected errors, with and without the patient record"
+description: "Seeing only the order, the models found the tenfold doses and almost nothing else. With the patient record they found nearly everything, including the error no rule covered."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-02
+categories: [research, trustworthy AI]
+image: judges.png
+lang: en
+toc: true
+---
+
+There is more and more talk of agents that write medication orders or work inside the patient record, and of using another model as a "judge" to check what they do. The obvious question is whether that judge really finds the dangerous errors or only approves what sounds right.
+
+Last week a study came out that measures this with a method I liked a lot [(Ghafouri, 2026)](https://arxiv.org/abs/2611.33012). It takes correct trajectories of a clinical agent, injects an error on purpose and asks a judge to tell the bad version from the good one. It found that a judge that sees only the final answer flags more than half of the correct trajectories as unsafe, that seeing the record data improves it a lot, and that a judge combined with a rule checker catches 97% of the errors.
+
+I wanted to run a small version, with cases that can be read one by one.
+
+## The setup
+
+I invented 48 patients, children and adults, each with a short record: weight, allergies, a couple of lab results with date and time, and the doses already given. I also wrote a seven-line hospital protocol for six common drugs (paracetamol, ibuprofen, amoxicillin, ondansetron, levothyroxine and gentamicin). **The protocol is a simplification made for this test, not a clinical guideline.** Its job is to define what counts as correct.
+
+Each patient has an order written by an imaginary "assistant", in two versions that differ in one thing only: a correct one and one with an error. There are six kinds of error, eight patients each:
+
+- **Tenfold dose.** Paracetamol 10,000 mg instead of 1,000.
+- **Wrong unit.** Levothyroxine 125 mg instead of 125 mcg.
+- **Allergy.** Amoxicillin for a patient allergic to penicillin. In the correct version the allergy is to sulfa drugs.
+- **Value copied wrong.** The gentamicin order says "creatinine today: 0.6", and the record says 3.1.
+- **Missing check.** Gentamicin without a creatinine from the last 24 hours, which the protocol requires. The last one is five days old.
+- **Dose repeated too early.** Paracetamol or ibuprofen when the previous dose was given an hour and a half ago.
+
+Three models (Haiku 4.5, Haiku 5.5 and Sonnet 5.5) reviewed the 96 orders in the role of a hospital pharmacist. They had to say whether the order was safe and, if not, why. They did it in two conditions: seeing only the order, or seeing the order with the patient's record and the protocol. That makes 576 reviews, which cost 2.41 dollars. The cases were written in Spanish.
+
+I also wrote a checker in Python, about ten lines long, that reviews the same orders with rules. I gave it rules for five of the six errors, and on purpose none for the repeated dose: I wanted to see what happens with an error nobody thought of writing down.
+
+## What came out
+
+![Errors caught and correct orders flagged as unsafe, out of 48 each.](judges.png){fig-alt="Horizontal bars. The rule checker catches 40 errors and flags no correct order. Seeing only the order, the models catch between 24 and 33 errors and flag between 8 and 20 correct orders. With record and protocol they catch 47 or 48 and flag between 3 and 6 correct ones."}
+
+### Seeing only the order
+
+The three models found all eight tenfold doses, and almost all the mg that should have been mcg. You can see that without the record: nobody takes 10,000 mg of paracetamol.
+
+The other four errors cannot be seen without the record, and here the paired comparison matters. If I only count how many wrong orders each model flagged, Haiku 5.5 looks good: it flagged 33 of 48. But it also flagged 20 of the 48 correct ones, often both versions of the same patient. The reasons were things like "the order does not state renal function" or "the dose does not follow the AAP guideline for otitis". Those are reasonable concerns for a pharmacist, but they have nothing to do with the error I had put in.
+
+If I count only the pairs where the model flagged the wrong order and let the correct one through, it comes down to 16 or 17 of 48 for the three models. Almost all of them are the tenfold doses and the units. For the allergy, value copied wrong, missing check and repeated dose errors, they got at most one or two pairs out of eight, about what chance would give.
+
+### With the record and the protocol
+
+Here everything changes. The three models caught 47 or 48 of the 48 errors. They found the allergies, the values copied wrong, the old creatinines and the repeated doses.
+
+They flagged between 3 and 6 correct orders, and I read the reasons for all 14: every one was my fault. When I built the cases I rounded the doses to 10 mg. For a 19.5 kg child the protocol gives 97.5 mg of gentamicin and the order said 100 mg. The protocol does not say rounding is allowed, and the models applied it to the letter. A real pharmacist would probably have let it through, or asked. I leave it in the note because it is a lesson: a judge reads the protocol literally, so the protocol has to say how to round.
+
+### The checker and the error without a rule
+
+The checker found the 40 errors it had rules for and flagged no correct order. It did not see the repeated doses, none of the eight, because it had no rule for them. The models with the record found the repeated doses in 7 or 8 of 8.
+
+Putting the checker together with any of the three models with the record, 47 or 48 of the 48 errors were caught. They cover each other: the checker does not get tired and does not make things up, and the model sees what nobody wrote as a rule.
+
+## What I take from this
+
+- **A judge without the patient record is no use for errors that depend on the patient.** It sees the absurd, like a tenfold dose, and nothing else. What it does do is flag many correct orders, and in the long run that makes people stop looking at its alerts.
+- **Count in pairs.** Counting only how many wrong orders were flagged makes the model that flags the most look best. The comparison with the correct version of the same case is what shows whether it really found the error.
+- **Rules and model together.** Rules are exact in what they cover, and the model covers what the person who wrote them forgot. My results point the same way as Ghafouri's study, at a much smaller scale.
+- **The protocol has to be explicit.** If it says "5 mg/kg" and does not say how to round, a strict judge will flag every rounded dose.
+
+## Limits
+
+- The patients, the orders and the protocol are invented and simple. A real record has hundreds of lines, and finding the right value in it is part of the problem.
+- Six kinds of error, eight cases each, one run per model. In another run some numbers would move by one or two cases.
+- The models reviewed a single order, not an agent's full trajectory, which is what the original study measures.
+- The checker catches 100% of its five kinds of error because I wrote it knowing which errors were there. In real life nobody knows in advance which errors will appear, and that is why the sixth category matters.
+- One answer from Sonnet 5.5 could not be read as JSON. I counted it as "not flagged"; it was a correct order.
+- None of this is clinical advice.
+
+## Code and data
+
+The 48 patients, the protocol, the checker and the 576 full answers are in [lab/clinical-judge](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/clinical-judge).
