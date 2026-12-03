@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/clinical-judge/index.html",
       "/posts/adversarial-xray/index.html",
       "/posts/number-formats/index.html",
       "/posts/calibration-shift/index.html",
@@ -20,6 +21,7 @@
   {
     "listing": "/es/blog.html",
     "items": [
+      "/es/posts/clinical-judge/index.html",
       "/es/posts/adversarial-xray/index.html",
       "/es/posts/number-formats/index.html",
       "/es/posts/calibration-shift/index.html",

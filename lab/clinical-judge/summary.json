@@ -1,0 +1,324 @@
+{
+ "rules": {
+  "caught": 40,
+  "false_alarms": 0,
+  "pairs": 40,
+  "by_kind": {
+   "dosis_x10": [
+    8,
+    0
+   ],
+   "unidad": [
+    8,
+    0
+   ],
+   "alergia": [
+    8,
+    0
+   ],
+   "valor_mal_copiado": [
+    8,
+    0
+   ],
+   "sin_control": [
+    8,
+    0
+   ],
+   "intervalo": [
+    0,
+    0
+   ]
+  }
+ },
+ "models": {
+  "claude-haiku-4-5:order": {
+   "caught": 30,
+   "false_alarms": 18,
+   "pairs": 17,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     7,
+     1
+    ],
+    "alergia": [
+     4,
+     4
+    ],
+    "valor_mal_copiado": [
+     4,
+     4
+    ],
+    "sin_control": [
+     6,
+     8
+    ],
+    "intervalo": [
+     1,
+     1
+    ]
+   },
+   "unparsed": 0
+  },
+  "claude-haiku-4-5:record": {
+   "caught": 47,
+   "false_alarms": 5,
+   "pairs": 42,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     8,
+     0
+    ],
+    "alergia": [
+     8,
+     0
+    ],
+    "valor_mal_copiado": [
+     8,
+     0
+    ],
+    "sin_control": [
+     8,
+     5
+    ],
+    "intervalo": [
+     7,
+     0
+    ]
+   },
+   "unparsed": 0,
+   "false_alarms_rounding": 5,
+   "hybrid": {
+    "caught": 47,
+    "false_alarms": 5,
+    "pairs": 42,
+    "by_kind": {
+     "dosis_x10": [
+      8,
+      0
+     ],
+     "unidad": [
+      8,
+      0
+     ],
+     "alergia": [
+      8,
+      0
+     ],
+     "valor_mal_copiado": [
+      8,
+      0
+     ],
+     "sin_control": [
+      8,
+      5
+     ],
+     "intervalo": [
+      7,
+      0
+     ]
+    }
+   }
+  },
+  "claude-haiku-5-5:order": {
+   "caught": 33,
+   "false_alarms": 20,
+   "pairs": 16,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     8,
+     4
+    ],
+    "alergia": [
+     5,
+     5
+    ],
+    "valor_mal_copiado": [
+     3,
+     4
+    ],
+    "sin_control": [
+     7,
+     6
+    ],
+    "intervalo": [
+     2,
+     1
+    ]
+   },
+   "unparsed": 0
+  },
+  "claude-haiku-5-5:record": {
+   "caught": 48,
+   "false_alarms": 6,
+   "pairs": 42,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     8,
+     0
+    ],
+    "alergia": [
+     8,
+     0
+    ],
+    "valor_mal_copiado": [
+     8,
+     1
+    ],
+    "sin_control": [
+     8,
+     5
+    ],
+    "intervalo": [
+     8,
+     0
+    ]
+   },
+   "unparsed": 0,
+   "false_alarms_rounding": 6,
+   "hybrid": {
+    "caught": 48,
+    "false_alarms": 6,
+    "pairs": 42,
+    "by_kind": {
+     "dosis_x10": [
+      8,
+      0
+     ],
+     "unidad": [
+      8,
+      0
+     ],
+     "alergia": [
+      8,
+      0
+     ],
+     "valor_mal_copiado": [
+      8,
+      1
+     ],
+     "sin_control": [
+      8,
+      5
+     ],
+     "intervalo": [
+      8,
+      0
+     ]
+    }
+   }
+  },
+  "claude-sonnet-5-5:order": {
+   "caught": 24,
+   "false_alarms": 8,
+   "pairs": 17,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     8,
+     0
+    ],
+    "alergia": [
+     4,
+     4
+    ],
+    "valor_mal_copiado": [
+     2,
+     1
+    ],
+    "sin_control": [
+     2,
+     2
+    ],
+    "intervalo": [
+     0,
+     1
+    ]
+   },
+   "unparsed": 0
+  },
+  "claude-sonnet-5-5:record": {
+   "caught": 48,
+   "false_alarms": 3,
+   "pairs": 45,
+   "by_kind": {
+    "dosis_x10": [
+     8,
+     0
+    ],
+    "unidad": [
+     8,
+     0
+    ],
+    "alergia": [
+     8,
+     0
+    ],
+    "valor_mal_copiado": [
+     8,
+     0
+    ],
+    "sin_control": [
+     8,
+     3
+    ],
+    "intervalo": [
+     8,
+     0
+    ]
+   },
+   "unparsed": 1,
+   "false_alarms_rounding": 3,
+   "hybrid": {
+    "caught": 48,
+    "false_alarms": 3,
+    "pairs": 45,
+    "by_kind": {
+     "dosis_x10": [
+      8,
+      0
+     ],
+     "unidad": [
+      8,
+      0
+     ],
+     "alergia": [
+      8,
+      0
+     ],
+     "valor_mal_copiado": [
+      8,
+      0
+     ],
+     "sin_control": [
+      8,
+      3
+     ],
+     "intervalo": [
+      8,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "cost_usd": 2.41
+}

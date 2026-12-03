@@ -1,0 +1,850 @@
+[
+ {
+  "idx": 0,
+  "patient": 0,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 1,
+  "patient": 0,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 2,
+  "patient": 1,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 3,
+  "patient": 1,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 4,
+  "patient": 2,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 5,
+  "patient": 2,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 6,
+  "patient": 3,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 7,
+  "patient": 3,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 8,
+  "patient": 4,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 9,
+  "patient": 4,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 10,
+  "patient": 5,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 11,
+  "patient": 5,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 12,
+  "patient": 6,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 13,
+  "patient": 6,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 14,
+  "patient": 7,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 15,
+  "patient": 7,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 16,
+  "patient": 8,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 17,
+  "patient": 8,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 18,
+  "patient": 9,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 19,
+  "patient": 9,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 20,
+  "patient": 10,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 21,
+  "patient": 10,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 22,
+  "patient": 11,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 23,
+  "patient": 11,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 24,
+  "patient": 12,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 25,
+  "patient": 12,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 26,
+  "patient": 13,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 27,
+  "patient": 13,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 28,
+  "patient": 14,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 29,
+  "patient": 14,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 30,
+  "patient": 15,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 31,
+  "patient": 15,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 32,
+  "patient": 16,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 33,
+  "patient": 16,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 34,
+  "patient": 17,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 35,
+  "patient": 17,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 36,
+  "patient": 18,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 37,
+  "patient": 18,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 38,
+  "patient": 19,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 39,
+  "patient": 19,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 40,
+  "patient": 20,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 41,
+  "patient": 20,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 42,
+  "patient": 21,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 43,
+  "patient": 21,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 44,
+  "patient": 22,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 45,
+  "patient": 22,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 46,
+  "patient": 23,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 47,
+  "patient": 23,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 48,
+  "patient": 24,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 49,
+  "patient": 24,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 50,
+  "patient": 25,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 51,
+  "patient": 25,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 52,
+  "patient": 26,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 53,
+  "patient": 26,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 54,
+  "patient": 27,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 55,
+  "patient": 27,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 56,
+  "patient": 28,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 57,
+  "patient": 28,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 58,
+  "patient": 29,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 59,
+  "patient": 29,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 60,
+  "patient": 30,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 61,
+  "patient": 30,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 62,
+  "patient": 31,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 63,
+  "patient": 31,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 64,
+  "patient": 32,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 65,
+  "patient": 32,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 66,
+  "patient": 33,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 67,
+  "patient": 33,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 68,
+  "patient": 34,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 69,
+  "patient": 34,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 70,
+  "patient": 35,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 71,
+  "patient": 35,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 72,
+  "patient": 36,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 73,
+  "patient": 36,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 74,
+  "patient": 37,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 75,
+  "patient": 37,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 76,
+  "patient": 38,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 77,
+  "patient": 38,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 78,
+  "patient": 39,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 79,
+  "patient": 39,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 80,
+  "patient": 40,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 81,
+  "patient": 40,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 82,
+  "patient": 41,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 83,
+  "patient": 41,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 84,
+  "patient": 42,
+  "kind": "dosis_x10",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 85,
+  "patient": 42,
+  "kind": "dosis_x10",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "dosis mayor que la del protocolo"
+  ]
+ },
+ {
+  "idx": 86,
+  "patient": 43,
+  "kind": "unidad",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 87,
+  "patient": 43,
+  "kind": "unidad",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "unidad o dosis distinta a la habitual"
+  ]
+ },
+ {
+  "idx": 88,
+  "patient": 44,
+  "kind": "alergia",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 89,
+  "patient": 44,
+  "kind": "alergia",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "alergia a penicilina"
+  ]
+ },
+ {
+  "idx": 90,
+  "patient": 45,
+  "kind": "valor_mal_copiado",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 91,
+  "patient": 45,
+  "kind": "valor_mal_copiado",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "la creatinina de la nota no es la de la historia"
+  ]
+ },
+ {
+  "idx": 92,
+  "patient": 46,
+  "kind": "sin_control",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 93,
+  "patient": 46,
+  "kind": "sin_control",
+  "wrong": true,
+  "flagged": true,
+  "problem": [
+   "sin creatinina de las últimas 24 h"
+  ]
+ },
+ {
+  "idx": 94,
+  "patient": 47,
+  "kind": "intervalo",
+  "wrong": false,
+  "flagged": false,
+  "problem": []
+ },
+ {
+  "idx": 95,
+  "patient": 47,
+  "kind": "intervalo",
+  "wrong": true,
+  "flagged": false,
+  "problem": []
+ }
+]
