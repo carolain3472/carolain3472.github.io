@@ -1,0 +1,7 @@
+{"_note": "Points where the two grading passes disagreed (17 of 390), resolved by reading the answer. key: model|arm|question|point index -> covered",
+ "claude-haiku-4-5|rag|21|1": true, "claude-haiku-4-5|wiki|17|0": false, "claude-haiku-4-5|wiki|18|4": true,
+ "claude-haiku-4-5|wiki|20|0": true, "claude-haiku-4-5|wiki|26|0": true, "claude-haiku-4-5|wiki|27|1": true,
+ "claude-haiku-4-5|guiada|17|2": true, "claude-haiku-4-5|guiada|24|0": true, "claude-haiku-4-5|guiada|27|1": true,
+ "claude-haiku-4-5|todo|18|0": true, "claude-haiku-4-5|todo|20|1": true, "claude-haiku-5-5|rag|17|1": true,
+ "claude-haiku-5-5|rag|19|2": true, "claude-haiku-5-5|wiki|17|2": true, "claude-haiku-5-5|guiada|16|1": true,
+ "claude-haiku-5-5|guiada|17|2": true, "claude-haiku-5-5|guiada|20|0": true}

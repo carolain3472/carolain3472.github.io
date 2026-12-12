@@ -1,0 +1,95 @@
+---
+title: "¿Fragmentos o una wiki? 30 preguntas sobre 15 documentos y cuatro formas de dárselos a un modelo"
+description: "Con preguntas de un solo documento, todo funcionó. Con preguntas que cruzan varios, la wiki solo ganó cuando quien la armó sabía qué le iban a preguntar. Pegar los documentos completos les ganó a las dos."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-11
+categories: [empresas]
+image: arms.png
+lang: es
+toc: true
+---
+
+Cuando una empresa arma un chatbot con sus documentos, lo más común es partirlos en pedazos, buscar los pedazos que más se parecen a la pregunta y dárselos al modelo. Eso se llama RAG.
+
+Hay otra idea que se está moviendo mucho: que un modelo lea todos los documentos una vez y escriba con ellos una wiki, con una página por tema y enlaces entre páginas. Al responder, el modelo navega esa wiki en lugar de recibir pedazos sueltos. Hace poco salió un artículo que compara las dos cosas con el material de un curso [(Wright, 2026)](https://arxiv.org/abs/2609.25303). En preguntas de un solo dato salieron parecidas, y en las que conectan varias unidades del curso la wiki salió mejor, con sus afirmaciones respaldadas por citas.
+
+Quise probarlo con documentos que conozco muy bien, para poder revisar cada respuesta: mis propias notas.
+
+## El montaje
+
+Usé las 15 notas que tengo publicadas, en español. Juntas suman unas 16.000 palabras.
+
+Escribí 30 preguntas. La mitad se responden con una sola nota, como «¿cuántas facturas con sobrecosto aprobó Haiku 4.5 con la orden disfrazada?». La otra mitad necesita juntar varias, como «¿en qué notas descubrí que parte del problema era mío?» o «¿cuánto costaron en total los experimentos que reportan su costo?». Para cada pregunta escribí la lista de puntos que debe tener una respuesta completa. Para esa última, por ejemplo, son tres costos y su suma.
+
+Probé cuatro maneras de darle las notas al modelo:
+
+1. **Fragmentos (RAG).** Partí las notas en pedazos de unas 180 palabras. Para cada pregunta, una búsqueda por palabras (BM25) escoge los pedazos más parecidos, hasta 2.500 palabras, más o menos la sexta parte de todo.
+2. **Wiki.** Le pasé las 15 notas a Sonnet 5.5 y le pedí una wiki de páginas cortas: una por nota y otras de temas que crucen varias notas, los que le parecieran útiles. Escribió 25. Al responder, el modelo ve primero el índice, escoge las páginas que quiere leer y responde con ellas, también con un máximo de 2.500 palabras.
+3. **Wiki armada sabiendo las preguntas.** Esta no estaba en el plan. La explico abajo.
+4. **Todo.** Las 15 notas completas en cada pregunta.
+
+Respondieron Haiku 4.5 y Haiku 5.5, que son los modelos baratos que uno pondría en un chatbot. Sonnet 5.5 revisó cada respuesta contra su lista de puntos, punto por punto. Lo corrí dos veces para ver cuánto cambiaba la calificación: coincidió en 373 de 390 puntos, y los 17 restantes los decidí yo leyendo la respuesta.
+
+### Un error mío que terminó siendo una condición
+
+La primera vez que pedí la wiki, en las instrucciones le di ejemplos de temas: errores de la autora, costos, fechas, trabajo fuera de los experimentos. Cuando vi las páginas me di cuenta de que eran casi los temas de mis preguntas. Yo sabía qué iba a preguntar y se lo había soplado.
+
+Volví a armar la wiki sin ejemplos, que es la condición 2. La primera la dejé como una condición aparte, porque responde una pregunta que también importa: qué pasa cuando quien arma la wiki ya sabe qué le van a preguntar. En una empresa eso pasa. Quien atiende a los clientes sabe qué preguntan.
+
+## Con una sola nota, todo funciona
+
+En las 15 preguntas de una sola nota, los fragmentos y las notas completas acertaron todos los puntos con los dos modelos. La wiki se perdió uno o dos.
+
+Uno de esos errores me sirvió. Con la wiki guiada, Haiku 4.5 respondió que el mapa de Guided Backprop quedó en 0,05, y es 0,98. La página de la wiki tenía bien el número, en una lista con los cuatro métodos, y el modelo leyó la línea de otro método. La wiki no perdió el dato, el modelo lo leyó mal.
+
+## Con varias notas, depende de quién armó la wiki
+
+![Proporción de los puntos de referencia que aparecen en la respuesta, en las 15 preguntas que necesitan varias notas.](arms.png){fig-alt="Cuatro filas con dos puntos cada una, Haiku 4.5 y Haiku 5.5. Fragmentos: 59 y 63 por ciento. Wiki: 49 y 65. Wiki armada sabiendo las preguntas: 82 y 94. Las 15 notas completas: 82 y 100."}
+
+| | Haiku 4.5 | Haiku 5.5 |
+|:--|--:|--:|
+| Fragmentos (RAG) | 59 % · 4 completas | 63 % · 5 completas |
+| Wiki | 49 % · 5 completas | 65 % · 8 completas |
+| Wiki armada sabiendo las preguntas | 82 % · 9 completas | 94 % · 13 completas |
+| Las 15 notas completas | 82 % · 8 completas | 100 % · 15 completas |
+
+: Puntos de referencia cubiertos y respuestas completas, de 15 preguntas que necesitan varias notas. {.striped}
+
+**Los fragmentos se quedan en una nota.** A la pregunta de en qué notas el problema era mío, la búsqueda trajo 17 pedazos, y 7 eran de la nota de notas clínicas, porque ahí es donde más hablo de mi error. El redondeo de dosis del juez clínico y la frase del prompt de las cifras colombianas quedaron por fuera. La búsqueda escoge pedazos parecidos a la pregunta, no pedazos que se complementen.
+
+**La wiki sin guía no fue mejor que los fragmentos.** Sonnet hizo buenas páginas de temas, como «el modelo lee, el programa calcula» o «seguridad alta aunque el modelo se equivoque», y con Haiku 5.5 esas preguntas salieron casi completas. Pero no hizo una página sobre mi trabajo fuera de los experimentos. Cuando le pregunté qué proyectos reales míos aparecen en las notas, Haiku 5.5 respondió esto:
+
+> Según el material, no hay trabajos ni proyectos reales de la autora mencionados fuera de los experimentos.
+
+Las notas mencionan la plataforma para contadores, Kawsay, la estancia en Morelia, los talleres y el chatbot de la universidad. En la wiki, cuatro de esas cosas estaban en cuatro páginas distintas. El modelo abrió tres de ellas, las de contadores, talleres y Kawsay, y aun así respondió que no había nada. En esas páginas mis proyectos aparecen en una línea, como contexto de un experimento, y sin una página que los juntara el modelo no los tomó como respuesta. Lo dijo con toda la tranquilidad.
+
+**La wiki armada sabiendo las preguntas sí fue mucho mejor.** Tenía una página para cada tema de mis preguntas, así que el modelo solo tenía que abrirla. Con Haiku 5.5 llegó al 94 %.
+
+**Pegar todo fue lo mejor.** Haiku 5.5 acertó los 49 puntos de las 15 preguntas. Haiku 4.5 se quedó en 82 %, igual que con la wiki guiada.
+
+## Lo que cuesta cada camino
+
+Con Haiku 5.5, cada pregunta costó unos 0,2 centavos de dólar con fragmentos o wiki, y 0,8 con todas las notas. Tardó entre 3,5 y 6 segundos por pregunta con cualquiera de los tres. La wiki tiene un costo que no se ve en la tabla: hay que armarla, unos 40 centavos con Sonnet, y volver a armarla cada vez que cambian los documentos.
+
+Con Haiku 4.5 todo salió más caro. Las 30 preguntas con las notas completas costaron 1,96 dólares, contra 25 centavos con Haiku 5.5. El experimento completo, con las wikis y las calificaciones, costó unos 6,50 dólares.
+
+## Lo que haría en una empresa
+
+1. **Contar palabras antes de armar nada.** Mis 15 notas caben enteras en una pregunta y así funcionó mejor. Muchas empresas pequeñas tienen un reglamento, un catálogo y unas preguntas frecuentes que también caben. En ese caso, RAG o una wiki agregan piezas que pueden fallar.
+2. **Si los documentos no caben, armar la wiki con las preguntas reales.** La wiki mejoró cuando sus páginas coincidían con lo que se iba a preguntar. Las preguntas que llegan la primera semana, o las que responde cada día quien atiende a los clientes, son una buena lista de qué páginas escribir.
+3. **Probar con preguntas que crucen documentos.** Con preguntas de un solo dato las cuatro formas se ven casi iguales. Las diferencias aparecen cuando la respuesta está repartida.
+4. **Desconfiar de un «no está en el material».** La respuesta más grave que vi fue un modelo diciendo que algo no existía cuando lo tenía en las páginas que había abierto.
+
+## Límites
+
+- Mi corpus es pequeño y cabe completo. Con miles de documentos, pegarlo todo no es una opción, y ahí la comparación que importa es entre las otras tres.
+- Yo escribí las preguntas y conozco las notas. Otra persona habría preguntado otras cosas.
+- Usé búsqueda por palabras, no por significado (*embeddings*). Una búsqueda por significado puede encontrar pedazos que dicen lo mismo con otras palabras, y quizá le iría mejor.
+- Con la wiki, el modelo escogió en promedio unas seis páginas, entre 1.100 y 1.400 palabras, aunque podía leer hasta 2.500. Si se le obligara a leer más, quizá encontraría más.
+- La wiki sin guía conservó 210 de los 253 números distintos que hay en las notas. Lo que no está en una página ya no se puede encontrar.
+- El calificador es un modelo. Revisé a mano los puntos en que no coincidió consigo mismo, no todos. También tenía una marca de «dato falso» que no usé, porque solo veía los puntos de referencia y marcó como falsos datos que sí están en las notas.
+- Una sola corrida por modelo, con modelos de Anthropic, en diciembre de 2026.
+
+## Código y datos
+
+Todo está en [lab/wiki-rag](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/wiki-rag): las 30 preguntas con sus puntos, las dos wikis, las 240 respuestas, las dos calificaciones y los 17 puntos que decidí a mano.

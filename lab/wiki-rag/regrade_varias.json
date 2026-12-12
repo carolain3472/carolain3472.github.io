@@ -1,0 +1,1747 @@
+{
+ "claude-haiku-4-5": [
+  {
+   "arm": "rag",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 16,
+   "p1": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 17,
+   "p1": [
+    false,
+    true,
+    true
+   ],
+   "p2": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 18,
+   "p1": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 19,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 20,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 21,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 23,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 24,
+   "p1": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 28,
+   "p1": [
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 29,
+   "p1": [
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 16,
+   "p1": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 17,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 18,
+   "p1": [
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 20,
+   "p1": [
+    false,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 21,
+   "p1": [
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 22,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 23,
+   "p1": [
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 24,
+   "p1": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 25,
+   "p1": [
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 26,
+   "p1": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 28,
+   "p1": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 29,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 16,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 17,
+   "p1": [
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 18,
+   "p1": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 20,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 21,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 23,
+   "p1": [
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 24,
+   "p1": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 27,
+   "p1": [
+    true,
+    false,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 28,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 29,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 16,
+   "p1": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 17,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 18,
+   "p1": [
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 20,
+   "p1": [
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 21,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": null
+  },
+  {
+   "arm": "todo",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 23,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 24,
+   "p1": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 28,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 29,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  }
+ ],
+ "claude-haiku-5-5": [
+  {
+   "arm": "rag",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 16,
+   "p1": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 17,
+   "p1": [
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 18,
+   "p1": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 19,
+   "p1": [
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 20,
+   "p1": [
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 21,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 23,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 24,
+   "p1": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 28,
+   "p1": [
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "rag",
+   "q": 29,
+   "p1": [
+    false,
+    true
+   ],
+   "p2": [
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 16,
+   "p1": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "p2": [
+    true,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 17,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 18,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 20,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 21,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 22,
+   "p1": [
+    true,
+    false,
+    false
+   ],
+   "p2": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 23,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 24,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 25,
+   "p1": [
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 28,
+   "p1": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "wiki",
+   "q": 29,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 16,
+   "p1": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 17,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 18,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 20,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    false,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 21,
+   "p1": [
+    false,
+    false
+   ],
+   "p2": [
+    false,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 23,
+   "p1": [
+    true,
+    true,
+    false
+   ],
+   "p2": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 24,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 28,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "guiada",
+   "q": 29,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 15,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 16,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 17,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 18,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 19,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 20,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 21,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 22,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 23,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 24,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 25,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 26,
+   "p1": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 27,
+   "p1": [
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 28,
+   "p1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "arm": "todo",
+   "q": 29,
+   "p1": [
+    true,
+    true
+   ],
+   "p2": [
+    true,
+    true
+   ]
+  }
+ ]
+}

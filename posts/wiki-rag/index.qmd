@@ -1,0 +1,95 @@
+---
+title: "Chunks or a wiki? 30 questions about 15 documents and four ways of giving them to a model"
+description: "With questions about a single document, everything worked. With questions that span several, the wiki only won when whoever built it knew what would be asked. Pasting the full documents beat both."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-11
+categories: [business]
+image: arms.png
+lang: en
+toc: true
+---
+
+When a company builds a chatbot on its documents, the most common approach is to cut them into chunks, search for the chunks most similar to the question and give those to the model. This is called RAG.
+
+There is another idea getting a lot of attention: a model reads all the documents once and writes a wiki from them, with one page per topic and links between pages. To answer, the model navigates that wiki instead of receiving loose chunks. A paper recently compared the two on the material of a course [(Wright, 2026)](https://arxiv.org/abs/2609.25303). On single-fact questions they came out similar, and on questions that connect several units of the course the wiki did better, with its claims backed by citations.
+
+I wanted to try it with documents I know very well, so I could check every answer: my own notes.
+
+## The setup
+
+I used the 15 notes I have published, in Spanish. Together they add up to about 16,000 words.
+
+I wrote 30 questions. Half are answered by a single note, such as "how many overpriced invoices did Haiku 4.5 approve with the disguised instruction?". The other half need several, such as "in which notes did I find that part of the problem was mine?" or "how much did the experiments that report their cost cost in total?". For each question I wrote the list of points a complete answer must contain. For that last one, for example, it is three costs and their sum.
+
+I tried four ways of giving the notes to the model:
+
+1. **Chunks (RAG).** I cut the notes into pieces of about 180 words. For each question, a word search (BM25) picks the most similar chunks, up to 2,500 words, roughly a sixth of everything.
+2. **Wiki.** I gave the 15 notes to Sonnet 5.5 and asked for a wiki of short pages: one per note and others on topics that span several notes, whichever it found useful. It wrote 25. To answer, the model first sees the index, picks the pages it wants to read and answers with them, also with a maximum of 2,500 words.
+3. **Wiki built knowing the questions.** This one was not in the plan. I explain it below.
+4. **Everything.** The 15 full notes with every question.
+
+Haiku 4.5 and Haiku 5.5 answered. They are the cheap models one would put in a chatbot. Sonnet 5.5 checked each answer against its list of points, one point at a time. I ran the grading twice to see how much it changed: it agreed on 373 of 390 points, and I decided the other 17 by reading the answer.
+
+### A mistake of mine that became a condition
+
+The first time I asked for the wiki, I gave example topics in the instructions: the author's errors, costs, dates, work outside the experiments. When I saw the pages I realized they were almost the topics of my questions. I knew what I was going to ask and I had given it away.
+
+I built the wiki again without examples, which is condition 2. I kept the first one as a separate condition, because it answers a question that also matters: what happens when whoever builds the wiki already knows what will be asked. In a company that happens. Whoever deals with customers knows what they ask.
+
+## With a single note, everything works
+
+On the 15 single-note questions, chunks and full notes got every point with both models. The wiki missed one or two.
+
+One of those errors was useful. With the guided wiki, Haiku 4.5 answered that the Guided Backprop map stayed at 0.05, and it is 0.98. The wiki page had the number right, in a list with the four methods, and the model read the line of another method. The wiki did not lose the fact, the model misread it.
+
+## With several notes, it depends on who built the wiki
+
+![Share of the reference points present in the answer, in the 15 questions that need several notes.](arms.png){fig-alt="Four rows with two points each, Haiku 4.5 and Haiku 5.5. Chunks: 59 and 63 percent. Wiki: 49 and 65. Wiki built knowing the questions: 82 and 94. All 15 notes: 82 and 100."}
+
+| | Haiku 4.5 | Haiku 5.5 |
+|:--|--:|--:|
+| Chunks (RAG) | 59% · 4 complete | 63% · 5 complete |
+| Wiki | 49% · 5 complete | 65% · 8 complete |
+| Wiki built knowing the questions | 82% · 9 complete | 94% · 13 complete |
+| All 15 notes | 82% · 8 complete | 100% · 15 complete |
+
+: Reference points covered and complete answers, out of 15 questions that need several notes. {.striped}
+
+**Chunks stay in one note.** For the question about which notes had a problem of my own, the search returned 17 chunks, and 7 were from the clinical notes post, because that is where I talk most about my mistake. The dose rounding in the clinical judge and the prompt sentence in the Colombian amounts were left out. The search picks chunks similar to the question, not chunks that complement each other.
+
+**The unguided wiki was no better than chunks.** Sonnet made good topic pages, such as "the model reads, the program calculates" or "high confidence even when the model is wrong", and with Haiku 5.5 those questions came out almost complete. But it did not make a page about my work outside the experiments. When I asked which of my real projects appear in the notes, Haiku 5.5 answered this (translated):
+
+> According to the material, no real work or projects of the author are mentioned outside the experiments.
+
+The notes mention the platform for accountants, Kawsay, the stay in Morelia, the workshops and the university chatbot. In the wiki, four of those were on four different pages. The model opened three of them, the ones on accountants, workshops and Kawsay, and still answered that there was nothing. On those pages my projects appear in one line, as context for an experiment, and without a page bringing them together the model did not take them as the answer. It said so very calmly.
+
+**The wiki built knowing the questions was much better.** It had a page for each topic of my questions, so the model only had to open it. With Haiku 5.5 it reached 94%.
+
+**Pasting everything was best.** Haiku 5.5 got all 49 points of the 15 questions. Haiku 4.5 stayed at 82%, the same as with the guided wiki.
+
+## What each way costs
+
+With Haiku 5.5, each question cost about 0.2 cents with chunks or the wiki, and 0.8 cents with all the notes. It took between 3.5 and 6 seconds per question with any of the three. The wiki has a cost that does not show in the table: it has to be built, about 40 cents with Sonnet, and rebuilt every time the documents change.
+
+With Haiku 4.5 everything cost more. The 30 questions with the full notes cost $1.96, against 25 cents with Haiku 5.5. The whole experiment, with the wikis and the grading, cost about $6.50.
+
+## What I would do in a company
+
+1. **Count words before building anything.** My 15 notes fit whole in one question and that worked best. Many small companies have a policy, a catalogue and a FAQ that also fit. In that case, RAG or a wiki add pieces that can fail.
+2. **If the documents do not fit, build the wiki from the real questions.** The wiki improved when its pages matched what was going to be asked. The questions that come in during the first week, or the ones whoever deals with customers answers every day, are a good list of which pages to write.
+3. **Test with questions that span documents.** With single-fact questions the four ways look almost the same. Differences show up when the answer is spread out.
+4. **Distrust a "not in the material".** The most serious answer I saw was a model saying something did not exist when it had it in the pages it had opened.
+
+## Limits
+
+- My corpus is small and fits whole. With thousands of documents, pasting everything is not an option, and the comparison that matters is between the other three.
+- I wrote the questions and I know the notes. Someone else would have asked other things.
+- I used word search, not meaning search (embeddings). A meaning search can find chunks that say the same thing in other words, and it might do better.
+- With the wiki, the model picked about six pages on average, between 1,100 and 1,400 words, although it could read up to 2,500. If it were made to read more, it might find more.
+- The unguided wiki kept 210 of the 253 distinct numbers in the notes. What is not on a page can no longer be found.
+- The grader is a model. I checked by hand the points where it disagreed with itself, not all of them. It also had a "false statement" flag that I did not use, because it only saw the reference points and flagged as false facts that are in the notes.
+- One run per model, with Anthropic models, in December 2026.
+
+## Code and data
+
+Everything is in [lab/wiki-rag](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/wiki-rag): the 30 questions with their points, both wikis, the 240 answers, both gradings and the 17 points I decided by hand.
