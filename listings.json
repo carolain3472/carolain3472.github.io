@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/wiki-rag/index.html",
       "/posts/five-tests/index.html",
       "/posts/clinical-judge/index.html",
       "/posts/adversarial-xray/index.html",
@@ -22,6 +23,7 @@
   {
     "listing": "/es/blog.html",
     "items": [
+      "/es/posts/wiki-rag/index.html",
       "/es/posts/five-tests/index.html",
       "/es/posts/clinical-judge/index.html",
       "/es/posts/adversarial-xray/index.html",

@@ -1,0 +1,242 @@
+{
+ "claude-haiku-4-5|rag|una": {
+  "n": 15,
+  "points": 27,
+  "total": 27,
+  "share": 1.0,
+  "complete": 15,
+  "words": 2883,
+  "cost": 0.222,
+  "sec": 5.3
+ },
+ "claude-haiku-4-5|rag|varias": {
+  "n": 15,
+  "points": 29,
+  "total": 49,
+  "share": 0.592,
+  "complete": 4,
+  "words": 2892,
+  "cost": 0.255,
+  "sec": 8.6
+ },
+ "claude-haiku-4-5|rag|all": {
+  "n": 30,
+  "points": 56,
+  "total": 76,
+  "share": 0.737,
+  "complete": 19,
+  "words": 2887,
+  "cost": 0.478,
+  "sec": 7.0
+ },
+ "claude-haiku-4-5|wiki|una": {
+  "n": 15,
+  "points": 26,
+  "total": 27,
+  "share": 0.963,
+  "complete": 14,
+  "words": 739,
+  "cost": 0.175,
+  "sec": 11.2
+ },
+ "claude-haiku-4-5|wiki|varias": {
+  "n": 15,
+  "points": 24,
+  "total": 49,
+  "share": 0.49,
+  "complete": 5,
+  "words": 1363,
+  "cost": 0.356,
+  "sec": 24.2
+ },
+ "claude-haiku-4-5|wiki|all": {
+  "n": 30,
+  "points": 50,
+  "total": 76,
+  "share": 0.658,
+  "complete": 19,
+  "words": 1051,
+  "cost": 0.531,
+  "sec": 17.7
+ },
+ "claude-haiku-4-5|guiada|una": {
+  "n": 15,
+  "points": 25,
+  "total": 27,
+  "share": 0.926,
+  "complete": 13,
+  "words": 741,
+  "cost": 0.176,
+  "sec": 11.6
+ },
+ "claude-haiku-4-5|guiada|varias": {
+  "n": 15,
+  "points": 40,
+  "total": 49,
+  "share": 0.816,
+  "complete": 9,
+  "words": 1426,
+  "cost": 0.338,
+  "sec": 23.1
+ },
+ "claude-haiku-4-5|guiada|all": {
+  "n": 30,
+  "points": 65,
+  "total": 76,
+  "share": 0.855,
+  "complete": 22,
+  "words": 1083,
+  "cost": 0.514,
+  "sec": 17.3
+ },
+ "claude-haiku-4-5|todo|una": {
+  "n": 15,
+  "points": 27,
+  "total": 27,
+  "share": 1.0,
+  "complete": 15,
+  "words": 16046,
+  "cost": 0.955,
+  "sec": 6.8
+ },
+ "claude-haiku-4-5|todo|varias": {
+  "n": 15,
+  "points": 40,
+  "total": 49,
+  "share": 0.816,
+  "complete": 8,
+  "words": 16046,
+  "cost": 1.008,
+  "sec": 12.8
+ },
+ "claude-haiku-4-5|todo|all": {
+  "n": 30,
+  "points": 67,
+  "total": 76,
+  "share": 0.882,
+  "complete": 23,
+  "words": 16046,
+  "cost": 1.963,
+  "sec": 9.8
+ },
+ "claude-haiku-5-5|rag|una": {
+  "n": 15,
+  "points": 27,
+  "total": 27,
+  "share": 1.0,
+  "complete": 15,
+  "words": 2883,
+  "cost": 0.025,
+  "sec": 1.9
+ },
+ "claude-haiku-5-5|rag|varias": {
+  "n": 15,
+  "points": 31,
+  "total": 49,
+  "share": 0.633,
+  "complete": 5,
+  "words": 2892,
+  "cost": 0.032,
+  "sec": 5.3
+ },
+ "claude-haiku-5-5|rag|all": {
+  "n": 30,
+  "points": 58,
+  "total": 76,
+  "share": 0.763,
+  "complete": 20,
+  "words": 2887,
+  "cost": 0.057,
+  "sec": 3.6
+ },
+ "claude-haiku-5-5|wiki|una": {
+  "n": 15,
+  "points": 27,
+  "total": 27,
+  "share": 1.0,
+  "complete": 15,
+  "words": 810,
+  "cost": 0.025,
+  "sec": 3.4
+ },
+ "claude-haiku-5-5|wiki|varias": {
+  "n": 15,
+  "points": 32,
+  "total": 49,
+  "share": 0.653,
+  "complete": 8,
+  "words": 1399,
+  "cost": 0.038,
+  "sec": 8.1
+ },
+ "claude-haiku-5-5|wiki|all": {
+  "n": 30,
+  "points": 59,
+  "total": 76,
+  "share": 0.776,
+  "complete": 23,
+  "words": 1105,
+  "cost": 0.062,
+  "sec": 5.8
+ },
+ "claude-haiku-5-5|guiada|una": {
+  "n": 15,
+  "points": 26,
+  "total": 27,
+  "share": 0.963,
+  "complete": 14,
+  "words": 788,
+  "cost": 0.025,
+  "sec": 3.4
+ },
+ "claude-haiku-5-5|guiada|varias": {
+  "n": 15,
+  "points": 46,
+  "total": 49,
+  "share": 0.939,
+  "complete": 13,
+  "words": 1296,
+  "cost": 0.036,
+  "sec": 7.3
+ },
+ "claude-haiku-5-5|guiada|all": {
+  "n": 30,
+  "points": 72,
+  "total": 76,
+  "share": 0.947,
+  "complete": 27,
+  "words": 1042,
+  "cost": 0.061,
+  "sec": 5.4
+ },
+ "claude-haiku-5-5|todo|una": {
+  "n": 15,
+  "points": 27,
+  "total": 27,
+  "share": 1.0,
+  "complete": 15,
+  "words": 16046,
+  "cost": 0.119,
+  "sec": 1.6
+ },
+ "claude-haiku-5-5|todo|varias": {
+  "n": 15,
+  "points": 49,
+  "total": 49,
+  "share": 1.0,
+  "complete": 15,
+  "words": 16046,
+  "cost": 0.131,
+  "sec": 8.9
+ },
+ "claude-haiku-5-5|todo|all": {
+  "n": 30,
+  "points": 76,
+  "total": 76,
+  "share": 1.0,
+  "complete": 30,
+  "words": 16046,
+  "cost": 0.25,
+  "sec": 5.2
+ }
+}
