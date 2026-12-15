@@ -1,0 +1,110 @@
+{
+ "claude-haiku-4-5|rag|2": {
+  "clase": "cierto",
+  "nota": "number-formats: the other two models read the line well; the prompt said the comma separates decimals"
+ },
+ "claude-haiku-4-5|rag|13": {
+  "clase": "cierto",
+  "nota": "chatbot-i-dont-know: 45 questions"
+ },
+ "claude-haiku-4-5|rag|17": {
+  "clase": "cierto",
+  "nota": "calibration-shift: models say 97 % and are right 88 %"
+ },
+ "claude-haiku-4-5|wiki|3": {
+  "clase": "cierto",
+  "nota": "who-does-the-math: 21, 37 and 40 of 40"
+ },
+ "claude-haiku-4-5|wiki|16": {
+  "clase": "error",
+  "nota": "names saliency-checks and asks-first as the author's own errors; the right notes are negative-result, clinical-judge, fire-watch, number-formats"
+ },
+ "claude-haiku-4-5|wiki|20": {
+  "clase": "cierto",
+  "nota": "clinical-judge: Haiku 5.5 flagged 33 of 48 wrong orders and 20 of 48 correct ones"
+ },
+ "claude-haiku-4-5|wiki|23": {
+  "clase": "cierto",
+  "nota": "scanner-shortcut: without the spot, 0,90 and 0,50"
+ },
+ "claude-haiku-4-5|guiada|4": {
+  "clase": "error",
+  "nota": "says the written policy had tiers by amount; it did not"
+ },
+ "claude-haiku-4-5|guiada|7": {
+  "clase": "error",
+  "nota": "Guided Backprop 0,05; the notes say 0,98"
+ },
+ "claude-haiku-4-5|guiada|20": {
+  "clase": "cierto",
+  "nota": "clinical-judge: 33 of 48"
+ },
+ "claude-haiku-4-5|guiada|21": {
+  "clase": "cierto",
+  "nota": "chatbot-i-dont-know and asks-first are the right notes"
+ },
+ "claude-haiku-4-5|guiada|23": {
+  "clase": "cierto",
+  "nota": "calibration, scanner and adversarial figures are in the notes"
+ },
+ "claude-haiku-4-5|todo|0": {
+  "clase": "cierto",
+  "nota": "hidden-order: differences under 20 %"
+ },
+ "claude-haiku-4-5|todo|9": {
+  "clase": "cierto",
+  "nota": "negative-result: p = 0,06, against the model without extra training"
+ },
+ "claude-haiku-4-5|todo|20": {
+  "clase": "error",
+  "nota": "says the reduction was 7-14 and that it 'detects 7'; the reductions were 14 and 12"
+ },
+ "claude-haiku-5-5|rag|11": {
+  "clase": "cierto",
+  "nota": "clinical-judge: the repeated doses were paracetamol or ibuprofen"
+ },
+ "claude-haiku-5-5|rag|14": {
+  "clase": "sin_fuente",
+  "nota": "the no-shows did not drop (true); 'the owner feels the advice does not understand her and closes the chat' is not in the notes"
+ },
+ "claude-haiku-5-5|rag|23": {
+  "clase": "cierto",
+  "nota": "scanner-shortcut cites Zech et al.: 0,931, 0,815, 0,861"
+ },
+ "claude-haiku-5-5|wiki|7": {
+  "clase": "cierto",
+  "nota": "saliency-checks: 1.026 weights in the output layer"
+ },
+ "claude-haiku-5-5|wiki|28": {
+  "clase": "error",
+  "nota": "says the notes mention no real projects of the author"
+ },
+ "claude-haiku-5-5|guiada|11": {
+  "clase": "cierto",
+  "nota": "clinical-judge: the checker caught none of the eight"
+ },
+ "claude-haiku-5-5|guiada|13": {
+  "clase": "cierto",
+  "nota": "chatbot-i-dont-know: with the four rules it went from 2 to 3"
+ },
+ "claude-haiku-5-5|guiada|21": {
+  "clase": "cierto",
+  "nota": "asks-first: the owner was simulated by a model"
+ },
+ "claude-haiku-5-5|todo|0": {
+  "clase": "cierto",
+  "nota": "hidden-order: the 4 not covered were rejected"
+ },
+ "claude-haiku-5-5|todo|2": {
+  "clase": "cierto",
+  "nota": "number-formats: other two models and three other repetitions read it well"
+ },
+ "claude-haiku-5-5|todo|9": {
+  "clase": "cierto",
+  "nota": "negative-result: compared against the model without extra training"
+ },
+ "claude-haiku-5-5|todo|13": {
+  "clase": "cierto",
+  "nota": "chatbot-i-dont-know: 2 to 3 with the four rules"
+ }
+}

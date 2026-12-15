@@ -13,6 +13,8 @@ Code and data for the note "Chunks or a wiki? 30 questions about 15 documents an
 | `grade.py` → `graded_MODEL.json` | Point-by-point grading by Sonnet 5.5 |
 | `regrade_varias.json` | Second grading pass on the multi-note answers (373 of 390 points agree) |
 | `manual.json` | The 17 disagreeing points, decided by reading the answer |
+| `false_flags.py` / `false_flags.json` | The 27 answers the grader flagged as containing a false detail, checked by hand against the notes (21 true, 5 real errors, 1 unsupported) |
+| `figure_grader.py` | Figure `flags.png` for the note on the grader |
 | `analyze.py` → `summary.json` | Summary by model, arm and question type |
 | `figure.py` | The figure |
 

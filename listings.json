@@ -2,6 +2,7 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/grader-check/index.html",
       "/posts/wiki-rag/index.html",
       "/posts/five-tests/index.html",
       "/posts/clinical-judge/index.html",
@@ -23,6 +24,7 @@
   {
     "listing": "/es/blog.html",
     "items": [
+      "/es/posts/grader-check/index.html",
       "/es/posts/wiki-rag/index.html",
       "/es/posts/five-tests/index.html",
       "/es/posts/clinical-judge/index.html",
