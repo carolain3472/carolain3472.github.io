@@ -1,0 +1,66 @@
+---
+title: "How reliable was the model I used for grading"
+description: "I graded everything twice and checked by hand what it flagged as false. With the points it was fairly consistent. With false details it was wrong almost every time."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-15
+categories: [business]
+image: flags.png
+lang: en
+toc: true
+---
+
+In the [note on chunks and wikis](../wiki-rag/) I used Claude Sonnet 5.5 to grade 240 answers from other models. Before trusting those numbers I wanted to know how reliable the grader was. I am writing it up separately because any company that evaluates a chatbot with another model will run into the same thing.
+
+## How I graded
+
+Each question had a list of points that a complete answer should contain. The grader received the question, the points and the answer, without knowing which condition it came from. For each point it said whether the answer had it.
+
+I also asked it to flag whether the answer stated any false or invented detail. I did not give it the notes, only the points. That matters later.
+
+## Two passes over the same answers
+
+I graded the answers to the questions that need several notes twice, with the same prompt. That was 119 answers, because in one the second grading did not come back, and 390 points in total. The two passes agreed on 373, 96 %.
+
+I read the 17 disagreements. In 16 the answer did contain the point, in other words or split across two sentences. In one it did not. When this grader is wrong, it is almost always by being strict.
+
+Does that change anything? These are the shares of points covered with the first pass alone and after resolving the disagreements:
+
+| Condition | Haiku 4.5, first pass | Haiku 4.5, final | Haiku 5.5, first pass | Haiku 5.5, final |
+|:--|--:|--:|--:|--:|
+| Chunks (RAG) | 59 % | 59 % | 59 % | 63 % |
+| Wiki | 47 % | 49 % | 63 % | 65 % |
+| Wiki built knowing the questions | 76 % | 82 % | 90 % | 94 % |
+| All 15 notes | 78 % | 82 % | 100 % | 100 % |
+
+: Questions that need several notes, 49 points per condition and model. {.striped}
+
+The numbers go up by as much as 6 points, but the conclusion is the same with either column: the neutral wiki stays close to the chunks, and the wiki built knowing the questions and the full notes stay well above.
+
+## The false-detail flag
+
+This is where there was a problem. The grader flagged 27 of the 240 answers with a false detail. I checked them one by one against the notes.
+
+![](flags.png){fig-alt="Horizontal bars by condition with the 27 flagged answers: 21 had a detail that is in the notes, 5 had a real error and 1 an unsupported claim."}
+
+In 21 the detail was in the notes. One example: an answer cited the AUC of 0.931 from a study with pneumonia X-rays, which appears in my note on scanners. The grader flagged it because its points said 0.96 to 0.97, which is another number from the same note. Another answer said the university assistant had 45 questions, which is true, and the grader wrote that it "seems invented".
+
+It did find the 5 real errors. Among them are the 0.05 that a model read instead of 0.98 and the answer that said my notes mention no real project. The one left as an unsupported claim added that the owner of a clinic would feel the advice did not understand her case, which my notes do not say.
+
+The reason for the false alarms is that the grader only had the points. Any correct detail that was not on its list looked invented to it. That is why it punished the most complete answers: the ones that received all 15 notes got 7 flags, and 6 were true details. In the previous note I stopped using that flag and said so in the limitations.
+
+There is something I do not know. I did not check the 213 unflagged answers for false details, so I do not know how many it missed.
+
+## What I would do in a company
+
+1. **Grade part of the answers twice and read the disagreements.** It shows which way the grader errs. Here the second pass cost about half a dollar at API prices.
+2. **Give it the source document if you ask it to detect invented details.** Without it, "not on my list" turns into "false".
+3. **Read the flags before reporting a hallucination rate.** Counting the flags, the rate would have been 27 of 240, 11 %. Checked, 6 are certain, 2.5 %, and that does not count the ones it missed.
+4. **Check whether the ranking changes, not only the numbers.** A strict grader can lower every percentage without changing which option wins.
+
+## Limitations
+
+I used a single grader, the same model with the same prompt twice. Two different models would probably disagree more. I resolved the disagreements and the flags myself, without a second person checking. I wrote the questions and the points, and a longer list of points would probably have produced fewer false alarms.
+
+## Code and data
+
+Everything is in [lab/wiki-rag](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/wiki-rag). `regrade_varias.json` has the two passes, `manual.json` the 17 resolved disagreements and `false_flags.py` my classification of the 27 flags, with one line explaining each.

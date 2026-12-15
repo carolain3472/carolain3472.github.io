@@ -1,0 +1,66 @@
+---
+title: "Qué tan confiable fue el modelo que usé para calificar"
+description: "Califiqué todo dos veces y revisé a mano lo que marcó como falso. Con los puntos fue bastante constante. Con los datos falsos se equivocó casi siempre."
+author: "Carolain Jiménez Bedoya"
+date: 2026-12-15
+categories: [empresas]
+image: flags.png
+lang: es
+toc: true
+---
+
+En la [nota sobre fragmentos y wikis](../wiki-rag/) usé Claude Sonnet 5.5 para calificar 240 respuestas de otros modelos. Antes de creerle a esos números quise saber qué tan confiable era el calificador. Lo cuento aparte porque cualquier empresa que evalúe un chatbot con otro modelo se va a encontrar con lo mismo.
+
+## Cómo califiqué
+
+Cada pregunta tenía una lista de puntos que debía tener una respuesta completa. El calificador recibía la pregunta, los puntos y la respuesta, sin saber de qué condición venía. Para cada punto decía si la respuesta lo tenía o no.
+
+Además le pedí que marcara si la respuesta afirmaba algún dato falso o inventado. No le di las notas, solo los puntos. Eso importa más adelante.
+
+## Dos pasadas sobre lo mismo
+
+Califiqué dos veces, con el mismo prompt, las respuestas a las preguntas que necesitan varias notas. Fueron 119 respuestas, porque en una la segunda calificación no salió, y 390 puntos en total. Las dos pasadas coincidieron en 373, el 96 %.
+
+Leí los 17 desacuerdos. En 16 la respuesta sí tenía el punto, dicho con otras palabras o repartido en dos frases. En uno no lo tenía. Cuando este calificador se equivoca, casi siempre es por estricto.
+
+¿Cambia algo eso? Estos son los porcentajes de puntos cubiertos con la primera pasada sola y después de resolver los desacuerdos:
+
+| Condición | Haiku 4.5, primera pasada | Haiku 4.5, final | Haiku 5.5, primera pasada | Haiku 5.5, final |
+|:--|--:|--:|--:|--:|
+| Fragmentos (RAG) | 59 % | 59 % | 59 % | 63 % |
+| Wiki | 47 % | 49 % | 63 % | 65 % |
+| Wiki armada sabiendo las preguntas | 76 % | 82 % | 90 % | 94 % |
+| Las 15 notas completas | 78 % | 82 % | 100 % | 100 % |
+
+: Preguntas que necesitan varias notas, 49 puntos por condición y modelo. {.striped}
+
+Los números suben hasta 6 puntos, pero la conclusión es la misma con cualquiera de las dos columnas: la wiki neutral queda cerca de los fragmentos, y la wiki armada sabiendo las preguntas y las notas completas quedan muy por encima.
+
+## La marca de dato falso
+
+Aquí sí hubo problema. El calificador marcó 27 de las 240 respuestas con un dato falso. Las revisé una por una contra las notas.
+
+![](flags.png){fig-alt="Barras horizontales por condición con las 27 respuestas marcadas: 21 tenían un dato que sí está en las notas, 5 tenían un error de verdad y 1 una afirmación sin respaldo."}
+
+En 21 el dato estaba en las notas. Un ejemplo: una respuesta citó el AUC de 0,931 de un estudio con radiografías de neumonía, que aparece en mi nota sobre escáneres. El calificador lo marcó porque sus puntos decían 0,96 a 0,97, que es otro número de la misma nota. Otra respuesta dijo que el asistente universitario tenía 45 preguntas, que es cierto, y el calificador escribió que «parece inventado».
+
+Los 5 errores de verdad sí los encontró. Entre ellos están el 0,05 que un modelo leyó en lugar de 0,98 y la respuesta que dijo que en mis notas no había ningún proyecto real. La que quedó como afirmación sin respaldo agregaba que la dueña de un consultorio sentiría que la asesoría no entendía su caso, algo que mis notas no dicen.
+
+La razón de las falsas alarmas es que el calificador solo tenía los puntos. Cualquier detalle correcto que no estuviera en su lista le parecía inventado. Por eso castigaba a las respuestas más completas: las que recibieron las 15 notas tuvieron 7 marcas, y 6 eran datos ciertos. En la nota anterior dejé de usar esa marca y lo dije en los límites.
+
+Hay algo que no sé. No revisé las 213 respuestas sin marca buscando datos falsos, así que no sé cuántos se le escaparon.
+
+## Lo que haría en una empresa
+
+1. **Calificar dos veces una parte y leer los desacuerdos.** Muestra hacia qué lado se equivoca el calificador. Aquí la segunda pasada costó cerca de medio dólar a precio de API.
+2. **Darle el documento fuente si le pides detectar datos inventados.** Sin él, «no está en mi lista» se convierte en «es falso».
+3. **Leer las marcas antes de reportar una tasa de alucinación.** Contando las marcas, la tasa habría sido 27 de 240, un 11 %. Revisadas, quedan 6 seguras, un 2,5 %, y eso sin contar las que no marcó.
+4. **Fijarse si cambia el orden y no solo los números.** Un calificador estricto puede bajar todos los porcentajes sin cambiar qué opción gana.
+
+## Límites
+
+Usé un solo calificador, el mismo modelo con el mismo prompt dos veces. Dos modelos distintos probablemente discreparían más. Los desacuerdos y las marcas los resolví yo, sin una segunda persona que revisara. Las preguntas y los puntos los escribí yo, y con una lista de puntos más larga probablemente habría habido menos falsas alarmas.
+
+## Código y datos
+
+Todo está en [lab/wiki-rag](https://github.com/carolain3472/carolain3472.github.io/tree/main/lab/wiki-rag). `regrade_varias.json` tiene las dos pasadas, `manual.json` los 17 desacuerdos resueltos y `false_flags.py` mi clasificación de las 27 marcas, con una línea que explica cada una.
